@@ -2,10 +2,10 @@
 
 :root {
   --tinta: #1f2a44;
-  --tinta-suave: #4a5470;
+  --tinta-suave: #525c76;
   --papel: #f6f7f4;
   --papel-2: #e9ece6;
-  --linea: #c9cec4;
+  --linea: #cdd2c8;
   --con: #2f7d5b;
   --sin: #8a8f98;
   --sello: #b3261e;
@@ -20,23 +20,114 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
-
+h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 2px solid var(--sello); outline-offset: 2px; }
 
-.app { position: relative; height: 100%; display: flex; }
+.app { position: relative; height: 100%; display: flex; overflow: hidden; }
+
+/* ---------- mapa ---------- */
 .mapa { position: relative; flex: 1; min-width: 0; }
 .mapa-leaflet { position: absolute; inset: 0; background: var(--papel-2); }
-
+.mapa-leaflet .leaflet-tile-pane { filter: grayscale(1) contrast(0.85) brightness(1.12); opacity: 0.6; }
 .mapa-aviso {
-  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
-  z-index: 500; margin: 0; padding: 6px 12px;
-  background: var(--tinta); color: var(--papel); border-radius: 4px; font-size: 14px;
-  pointer-events: none;
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  z-index: 500; padding: 6px 12px; border-radius: 3px;
+  background: var(--tinta); color: var(--papel); font-size: 14px; pointer-events: none; white-space: nowrap;
+}
+
+/* ---------- marca + leyenda (arriba a la izquierda) ---------- */
+.marca {
+  position: absolute; top: 16px; left: 16px; z-index: 600; max-width: 300px;
+  padding: 12px 14px; background: var(--papel); border: 1px solid var(--linea); border-radius: 3px;
+}
+.marca-titulo { font-size: 17px; font-weight: 700; font-stretch: 85%; letter-spacing: -0.01em; }
+.marca-ayuda { color: var(--tinta-suave); font-size: 14px; margin-top: 2px; }
+.leyenda { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.leyenda li { display: flex; align-items: center; gap: 8px; }
+.muestra { width: 16px; height: 11px; border: 1px solid; flex: none; }
+.muestra-con { background: color-mix(in srgb, var(--con) 45%, transparent); border-color: var(--con); }
+.muestra-sin { background: color-mix(in srgb, var(--sin) 30%, transparent); border-color: var(--sin); }
+.muestra-nada { background: transparent; border-color: color-mix(in srgb, var(--tinta) 55%, transparent); }
+
+/* ---------- panel ---------- */
+.panel {
+  width: var(--panel-w); flex: none; display: flex; flex-direction: column;
+  background: var(--papel); border-left: 1px solid var(--linea); z-index: 700;
+}
+.panel-cabecera {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 16px 18px 12px; border-bottom: 2px solid var(--sello);
+}
+.panel-titulo { font-size: 22px; font-weight: 700; font-stretch: 75%; line-height: 1.15; }
+.panel-cuenta { color: var(--tinta-suave); margin-top: 2px; }
+.panel-cuerpo { overflow-y: auto; padding: 4px 18px 24px; flex: 1; }
+.panel-estado { padding: 18px 0; color: var(--tinta-suave); }
+.panel-error { color: var(--sello); display: grid; gap: 10px; justify-items: start; }
+.panel-aviso { margin-top: 12px; padding: 8px 10px; background: var(--papel-2); border-left: 3px solid var(--sello); font-size: 14px; }
+
+/* ---------- ficha de plano ---------- */
+.plano { padding: 16px 0; border-bottom: 1px solid var(--linea); }
+.plano-cabecera { display: flex; align-items: baseline; gap: 10px; }
+.plano-numero { font-size: 30px; font-weight: 800; font-stretch: 62%; line-height: 1; color: var(--sello); }
+.plano-anio { font-size: 18px; font-weight: 600; font-stretch: 75%; color: var(--tinta-suave); }
+.plano-tipo { margin-top: 4px; font-weight: 600; font-size: 14px; }
+.plano-datos { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 10px 0 12px; font-size: 14px; }
+.plano-datos dt { color: var(--tinta-suave); }
+.plano-datos dd { margin: 0; }
+.plano-prof { display: block; }
+.plano-catastrales { list-style: none; margin: 0; padding: 0; }
+.plano-tenue { color: var(--tinta-suave); font-size: 14px; }
+.plano-archivos { display: grid; gap: 8px; }
+.plano-archivo { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 6px 12px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--tinta); text-decoration: none;
+  background: transparent; border: 1px solid var(--tinta); border-radius: 3px; cursor: pointer;
+}
+.boton:hover { background: var(--papel-2); }
+.boton-primario { background: var(--tinta); color: var(--papel); }
+.boton-primario:hover { background: #2c3a5c; }
+.boton-icono {
+  flex: none; width: 34px; height: 34px; font-size: 16px; line-height: 1; color: var(--tinta);
+  background: transparent; border: 1px solid transparent; border-radius: 3px; cursor: pointer;
+}
+.boton-icono:hover { border-color: var(--linea); }
+
+/* ---------- otros planos ---------- */
+.otros { margin-top: 18px; }
+.otros-toggle {
+  width: 100%; text-align: left; padding: 10px 0; font: inherit; font-weight: 600; color: var(--tinta);
+  background: none; border: 0; border-top: 1px dashed var(--linea); cursor: pointer;
+}
+.otros-toggle::before { content: "▸ "; }
+.otros-toggle[aria-expanded="true"]::before { content: "▾ "; }
+
+/* ---------- visor PDF ---------- */
+.visor-fondo { position: fixed; inset: 0; z-index: 2000; background: rgb(31 42 68 / 0.55); display: grid; place-items: center; padding: 24px; }
+.visor { width: min(1100px, 100%); height: 100%; display: flex; flex-direction: column; background: var(--papel); border-radius: 3px; overflow: hidden; }
+.visor-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 2px solid var(--sello); flex-wrap: wrap; }
+.visor-titulo { font-size: 20px; font-weight: 700; font-stretch: 75%; }
+.visor-anio { font-weight: 500; color: var(--tinta-suave); }
+.visor-acciones { display: flex; gap: 8px; align-items: center; }
+.visor-pdf { flex: 1; width: 100%; border: 0; background: #fff; }
+
+/* ---------- celular: panel como hoja inferior ---------- */
+@media (max-width: 768px) {
+  .marca { top: 10px; left: 10px; right: 10px; max-width: none; padding: 10px 12px; }
+  .marca-ayuda { display: none; }
+  .leyenda { grid-auto-flow: column; justify-content: start; gap: 12px; font-size: 12px; }
+  .panel {
+    position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-height: 60vh;
+    border-left: 0; border-top: 1px solid var(--linea); border-radius: 10px 10px 0 0;
+    box-shadow: 0 -6px 24px rgb(31 42 68 / 0.18);
+    z-index: 1100; /* por encima de los controles de Leaflet (atribución) */
+  }
+  .app-con-panel .mapa-aviso { bottom: calc(60vh + 12px); }
+  .visor-fondo { padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
-
-/* Mapa base de OSM atenuado: el protagonismo es de las parcelas. */
-.mapa-leaflet .leaflet-tile-pane { filter: grayscale(1) contrast(0.85) brightness(1.12); opacity: 0.6; }

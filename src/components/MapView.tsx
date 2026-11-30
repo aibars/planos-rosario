@@ -125,6 +125,13 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
     map.fitBounds(focus.bounds, { maxZoom: 18, padding: [40, 40] });
   }, [focus, map]);
 
+  // El panel lateral cambia el ancho del contenedor: Leaflet tiene que recalcular su tamaño.
+  useEffect(() => {
+    const ro = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+    ro.observe(map.getContainer());
+    return () => ro.disconnect();
+  }, [map]);
+
   return null;
 }
 
