@@ -1,7 +1,7 @@
-import { buscarPlanos } from "../lib/municipio";
-import { normalizarPlanos } from "../lib/planos";
-import { normNum } from "../lib/catastro";
-import { CACHE, errorResponse, json, rateLimit, seccionManzana } from "../lib/http";
+import { buscarPlanos } from "../lib/municipio.js";
+import { normalizarPlanos } from "../lib/planos.js";
+import { normNum } from "../lib/catastro.js";
+import { CACHE, errorResponse, json, rateLimit, seccionManzana } from "../lib/http.js";
 
 export async function GET(req: Request): Promise<Response> {
   const limitado = rateLimit(req);

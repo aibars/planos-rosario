@@ -1,5 +1,5 @@
-import { BASE, BASE_ALT, UA } from "../lib/municipio";
-import { rateLimit } from "../lib/http";
+import { BASE, BASE_ALT, UA } from "../lib/municipio.js";
+import { rateLimit } from "../lib/http.js";
 
 type Check = { ok: boolean; status: number | null; ms: number; error?: string };
 

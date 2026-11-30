@@ -1,5 +1,5 @@
-import type { ArchivoPlano, Nomenclatura, Plano } from "./types";
-import { normNum } from "./catastro";
+import type { ArchivoPlano, Nomenclatura, Plano } from "./types.js";
+import { normNum } from "./catastro.js";
 
 /** Paths de PDF de planos de mensura que aceptamos servir (visto: 2808.pdf, 2808_a.pdf, c_1_2.pdf, 123_rep1.pdf). */
 export const PDF_PATH_RE = /^pl_mens\/\d{1,4}\/[A-Za-z0-9_]{1,40}\.pdf$/;

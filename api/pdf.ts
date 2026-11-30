@@ -1,6 +1,6 @@
-import { descargarPdf } from "../lib/municipio";
-import { PDF_PATH_RE } from "../lib/planos";
-import { BadRequest, CACHE, cacheHeader, errorResponse, rateLimit } from "../lib/http";
+import { descargarPdf } from "../lib/municipio.js";
+import { PDF_PATH_RE } from "../lib/planos.js";
+import { BadRequest, CACHE, cacheHeader, errorResponse, rateLimit } from "../lib/http.js";
 
 const NOMBRE_RE = /^[A-Za-z0-9_.-]{1,80}\.pdf$/;
 

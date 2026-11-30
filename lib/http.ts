@@ -1,5 +1,5 @@
-import { MunicipioError } from "./municipio";
-import { FormatoMunicipioError } from "./planos";
+import { MunicipioError } from "./municipio.js";
+import { FormatoMunicipioError } from "./planos.js";
 
 export const CACHE = { planos: 86400, parcelas: 604800, pdf: 2592000 } as const;
 

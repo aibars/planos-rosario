@@ -1,4 +1,4 @@
-import type { Nomenclatura, Plano } from "./types";
+import type { Nomenclatura, Plano } from "./types.js";
 
 /** Normaliza un componente de nomenclatura: sin espacios ni ceros a la izquierda; "0"/vacío → "". */
 export function normNum(v: string | number | null | undefined): string {

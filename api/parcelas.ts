@@ -1,8 +1,8 @@
-import { wfsPorBbox, wfsPorManzana } from "../lib/municipio";
-import { parseParcelasGml } from "../lib/gml";
-import { isTileInRange, tileBboxGk } from "../lib/geo";
-import { normNum } from "../lib/catastro";
-import { BadRequest, CACHE, errorResponse, json, rateLimit, seccionManzana } from "../lib/http";
+import { wfsPorBbox, wfsPorManzana } from "../lib/municipio.js";
+import { parseParcelasGml } from "../lib/gml.js";
+import { isTileInRange, tileBboxGk } from "../lib/geo.js";
+import { normNum } from "../lib/catastro.js";
+import { BadRequest, CACHE, errorResponse, json, rateLimit, seccionManzana } from "../lib/http.js";
 
 export async function GET(req: Request): Promise<Response> {
   const limitado = rateLimit(req);

@@ -1,7 +1,7 @@
 import { XMLParser } from "fast-xml-parser";
-import type { ParcelaFeature, ParcelaGeometry } from "./types";
-import { normNum, parcelaKey } from "./catastro";
-import { gkToLonLat } from "./geo";
+import type { ParcelaFeature, ParcelaGeometry } from "./types.js";
+import { normNum, parcelaKey } from "./catastro.js";
+import { gkToLonLat } from "./geo.js";
 
 const parser = new XMLParser({
   removeNSPrefix: true,
