@@ -1,4 +1,4 @@
-import { coincide, nombreLegible, normalizarCalles, normalizarDirecciones, terminoCalle } from "./direcciones";
+import { combinar, coincide, nombreLegible, normalizarCalles, normalizarDirecciones, terminoCalle } from "./direcciones";
 import { FormatoMunicipioError } from "./planos";
 
 const punto = (name: string, x = 5439793.94, y = 6355103.56) => ({
@@ -92,5 +92,22 @@ describe("normalizarCalles", () => {
 
   it("formato inesperado → FormatoMunicipioError", () => {
     expect(() => normalizarCalles({}, "x")).toThrow(FormatoMunicipioError);
+  });
+});
+
+describe("combinar", () => {
+  const d = (nombre: string) => ({ nombre, lat: 0, lon: 0 });
+  const c = { nombre: "Oroño Nicasio", texto: "Oroño Nicasio" };
+  it("con direcciones que coinciden, solo esas", () => {
+    expect(combinar([d("Cordoba y Oroño Nicasio"), d("X y Carrasco Eudoro")], [c], "cordoba y oro")).toEqual({
+      direcciones: [d("Cordoba y Oroño Nicasio")],
+      calles: [],
+    });
+  });
+  it("sin coincidencias reales, las calles", () => {
+    expect(combinar([d("X y Carrasco Eudoro")], [c], "cordoba y oro")).toEqual({ direcciones: [], calles: [c] });
+  });
+  it("sin calles, lo que haya", () => {
+    expect(combinar([d("Oroño Nicasio 800")], [], "bvar oronio 800").direcciones).toHaveLength(1);
   });
 });

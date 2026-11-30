@@ -1,4 +1,5 @@
-import type { ParcelaFeature, Plano, ResultadoDirecciones } from "../lib/types";
+import type { Calle, ParcelaFeature, Plano, ResultadoDirecciones } from "../lib/types";
+import { UBICACIONES, combinar, normalizarCalles, normalizarDirecciones, terminoCalle } from "../lib/direcciones";
 
 export class ApiError extends Error {
   status: number;
@@ -60,14 +61,39 @@ export function fetchPlanos(s: string, m: string): Promise<Plano[]> {
 
 const direcciones = new Map<string, Promise<ResultadoDirecciones>>();
 
-/** Cachea por texto normalizado: el typeahead repite consultas al borrar y volver a escribir. */
-export function fetchDirecciones(q: string): Promise<ResultadoDirecciones> {
-  const k = q.replace(/\s+/g, " ").trim().toLowerCase();
-  let p = direcciones.get(k);
+async function ubicaciones(path: string, term: string): Promise<unknown> {
+  const fallo = "No se pudo consultar el buscador de direcciones del municipio";
+  let r: Response;
+  try {
+    r = await fetch(`${UBICACIONES}${path}?${new URLSearchParams({ term })}`, { signal: AbortSignal.timeout?.(10_000) });
+  } catch {
+    throw new ApiError(fallo, 0);
+  }
+  if (!r.ok) throw new ApiError(fallo, r.status);
+  try {
+    return await r.json();
+  } catch {
+    throw new ApiError(fallo, 502);
+  }
+}
+
+/**
+ * Typeahead de direcciones, consultando directo al municipio desde el navegador (ver UBICACIONES):
+ * el geocodificador (direcciones y esquinas con ubicación, solo palabras completas) y el buscador de
+ * calles (nombre parcial). Cachea por texto normalizado: se repiten consultas al borrar y volver a escribir.
+ */
+export function fetchDirecciones(texto: string): Promise<ResultadoDirecciones> {
+  const q = texto.replace(/\s+/g, " ").trim().toLowerCase();
+  let p = direcciones.get(q);
   if (!p) {
-    p = getJson<ResultadoDirecciones>(`/api/direcciones?${new URLSearchParams({ q: k })}`);
-    p.catch(() => direcciones.delete(k));
-    direcciones.set(k, p);
+    const term = terminoCalle(q);
+    p = Promise.all([
+      ubicaciones("/geojson/direcciones", q).then(normalizarDirecciones),
+      // Las sugerencias de calles son un extra: si fallan, igual se muestran las direcciones.
+      term.length >= 3 ? ubicaciones("/calles", term).then((r) => normalizarCalles(r, term), (): Calle[] => []) : ([] as Calle[]),
+    ]).then(([d, c]) => combinar(d, c, q));
+    p.catch(() => direcciones.delete(q));
+    direcciones.set(q, p);
   }
   return p;
 }

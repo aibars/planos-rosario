@@ -1,6 +1,12 @@
 import { gkToLonLat } from "./geo.js";
 import { FormatoMunicipioError } from "./planos.js";
-import type { Calle, Direccion } from "./types.js";
+import type { Calle, Direccion, ResultadoDirecciones } from "./types.js";
+
+/**
+ * Servicio de ubicaciones del municipio (el que usa infomapa). No responde a pedidos desde Vercel
+ * (timeout desde los servidores), pero sí desde el navegador y con CORS abierto: se consulta del lado del cliente.
+ */
+export const UBICACIONES = "https://ws.rosario.gob.ar/ubicaciones/public";
 
 const MAX_DIRECCIONES = 8;
 export const MAX_CALLES = 6;
@@ -81,4 +87,16 @@ export function normalizarCalles(raw: unknown, term: string): Calle[] {
   const enNombre = buenas.filter((c) => coincide(c.texto, term));
   const porEx = buenas.filter((c) => !coincide(c.texto, term));
   return [...enNombre, ...porEx].slice(0, MAX_CALLES);
+}
+
+/**
+ * Combina las dos búsquedas del municipio. El geocodificador también coincide dentro de palabras ("oro" → Eudoro):
+ * si ninguna dirección coincide de verdad con lo escrito, es mejor sugerir calles para seguir escribiendo;
+ * si tampoco hay calles, mostrar lo que haya.
+ */
+export function combinar(direcciones: Direccion[], calles: Calle[], q: string): ResultadoDirecciones {
+  const buenas = direcciones.filter((d) => coincide(d.nombre, q));
+  if (buenas.length) return { direcciones: buenas, calles: [] };
+  if (calles.length) return { direcciones: [], calles };
+  return { direcciones, calles: [] };
 }

@@ -1,27 +1,27 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import BuscadorDireccion from "./BuscadorDireccion";
-import { _resetApiCache } from "../api";
 import type { ResultadoDirecciones } from "../../lib/types";
 
-const ok = (body: unknown) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
 const d1 = { nombre: "San Lorenzo 1234", lat: -32.95, lon: -60.64 };
 const d2 = { nombre: "Araoz Pedro Miguel 1234 (ex San Lorenzo)", lat: -32.9, lon: -60.7 };
 const calle = { nombre: "San Lorenzo", texto: "San Lorenzo" };
 
-/** Responde según el `q` pedido; lo que no está en la tabla da vacío. */
-function servidor(tabla: Record<string, Partial<ResultadoDirecciones>>) {
-  const f = vi.fn(async (url: string) => {
-    const q = new URL(url, "http://x").searchParams.get("q") ?? "";
-    return ok({ direcciones: [], calles: [], ...tabla[q] });
-  });
-  vi.stubGlobal("fetch", f);
-  return f;
-}
-const pedidos = (f: ReturnType<typeof servidor>) => f.mock.calls.map((c) => new URL(String(c[0]), "http://x").searchParams.get("q"));
+// fetchDirecciones responde según el texto pedido (normalizado); lo que no está en la tabla da vacío.
+const mock = vi.hoisted(() => ({ tabla: {} as Record<string, Partial<ResultadoDirecciones>>, pedidos: [] as string[] }));
+vi.mock("../api", () => ({
+  fetchDirecciones: async (texto: string) => {
+    const q = texto.replace(/\s+/g, " ").trim().toLowerCase();
+    mock.pedidos.push(q);
+    return { direcciones: [], calles: [], ...mock.tabla[q] };
+  },
+}));
 
-beforeEach(() => _resetApiCache());
-afterEach(() => vi.unstubAllGlobals());
+function servidor(tabla: Record<string, Partial<ResultadoDirecciones>>) {
+  mock.tabla = tabla;
+  mock.pedidos = [];
+  return mock.pedidos;
+}
 
 function montar() {
   const onElegir = vi.fn();
@@ -38,7 +38,7 @@ describe("BuscadorDireccion (typeahead)", () => {
     expect(await screen.findByRole("option", { name: d1.nombre })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: d2.nombre })).toBeInTheDocument();
     expect(input).toHaveAttribute("aria-expanded", "true");
-    expect(pedidos(f)).toEqual(["san lorenzo 1234"]);
+    expect(f).toEqual(["san lorenzo 1234"]);
     expect(onElegir).not.toHaveBeenCalled();
   });
 
@@ -47,7 +47,7 @@ describe("BuscadorDireccion (typeahead)", () => {
     const { input } = montar();
     await userEvent.type(input, "sa");
     await new Promise((r) => setTimeout(r, 350));
-    expect(f).not.toHaveBeenCalled();
+    expect(f).toEqual([]);
   });
 
   it("click en una sugerencia la elige y cierra la lista", async () => {
@@ -97,7 +97,7 @@ describe("BuscadorDireccion (typeahead)", () => {
     await userEvent.click(await screen.findByRole("option", { name: /San Lorenzo/ }));
     expect(input).toHaveValue("San Lorenzo 1234");
     expect(await screen.findByRole("option", { name: d1.nombre })).toBeInTheDocument();
-    expect(pedidos(f)).toEqual(["san lor 1234", "san lorenzo 1234"]);
+    expect(f).toEqual(["san lor 1234", "san lorenzo 1234"]);
   });
 
   it("en una esquina completa la segunda calle y busca la intersección", async () => {

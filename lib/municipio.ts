@@ -2,8 +2,6 @@ export const BASE = "https://infomapa.rosario.gov.ar";
 /** Backend alternativo: el balanceador de infomapa a veces deriva a nodos que responden 404 (visto con PDFs). */
 export const BASE_ALT = "https://wgis2.rosario.gov.ar";
 export const HOSTS = [BASE, BASE_ALT] as const;
-/** Geocodificador de direcciones que usa infomapa (coordenadas en EPSG:22185). */
-export const UBICACIONES = "https://ws.rosario.gob.ar/ubicaciones/public";
 export const UA = "planos-rosario/1.0 (proyecto personal)";
 const TIMEOUT_MS = 15000;
 
@@ -22,14 +20,9 @@ const esTimeout = (e: unknown) => e instanceof Error && (e.name === "TimeoutErro
  * Llama al municipio probando cada host en orden. Pasa al siguiente ante error de red,
  * timeout, status >= 400 o content-type inesperado.
  */
-async function pedir(
-  pathAndQuery: string,
-  init: RequestInit,
-  contentType: string,
-  hosts: readonly string[] = HOSTS,
-): Promise<Response> {
+async function pedir(pathAndQuery: string, init: RequestInit, contentType: string): Promise<Response> {
   let ultimo: MunicipioError = new MunicipioError("El municipio no respondió");
-  for (const host of hosts) {
+  for (const host of HOSTS) {
     try {
       const r = await fetch(`${host}${pathAndQuery}`, {
         ...init,
@@ -82,17 +75,3 @@ export async function descargarPdf(path: string): Promise<Response> {
   return pedir(`/emapa/servlets/verArchivo?path=${encodeURIComponent(path)}`, {}, "application/pdf");
 }
 
-async function ubicaciones(path: string, term: string): Promise<unknown> {
-  const r = await pedir(`${path}?${new URLSearchParams({ term })}`, {}, "json", [UBICACIONES]);
-  try {
-    return JSON.parse(await r.text());
-  } catch {
-    throw new MunicipioError("Respuesta inválida del municipio");
-  }
-}
-
-/** Direcciones y esquinas con ubicación. Solo coincide con palabras completas ("pellegr" no encuentra nada). */
-export const buscarDirecciones = (term: string) => ubicaciones("/geojson/direcciones", term);
-
-/** Calles por nombre parcial ("pellegr" → Pellegrini Carlos), sin ubicación: sirve para autocompletar. */
-export const buscarCalles = (term: string) => ubicaciones("/calles", term);

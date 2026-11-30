@@ -1,7 +1,7 @@
 import { MunicipioError } from "./municipio.js";
 import { FormatoMunicipioError } from "./planos.js";
 
-export const CACHE = { planos: 86400, parcelas: 604800, pdf: 2592000, direcciones: 604800 } as const;
+export const CACHE = { planos: 86400, parcelas: 604800, pdf: 2592000 } as const;
 
 export function cacheHeader(seconds: number): string {
   return `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=${seconds}`;
