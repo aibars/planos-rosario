@@ -1,4 +1,5 @@
 import { BASE, BASE_ALT, UA } from "../lib/municipio";
+import { rateLimit } from "../lib/http";
 
 type Check = { ok: boolean; status: number | null; ms: number; error?: string };
 
@@ -18,7 +19,10 @@ async function check(url: string, init: RequestInit, esperado: string): Promise<
   }
 }
 
-export async function GET(): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
+  // Cada chequeo dispara 4 consultas sin caché al municipio: límite propio, más estricto.
+  const limitado = rateLimit(req, 5);
+  if (limitado) return limitado;
   const pdfPath = "emapa/servlets/verArchivo?path=pl_mens/1953/2808.pdf";
   const [wfs, planos, pdf, pdfAlt] = await Promise.all([
     check(

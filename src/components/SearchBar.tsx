@@ -42,7 +42,7 @@ export default function SearchBar({ onBuscar }: Props) {
             <input
               aria-label={label}
               inputMode="numeric"
-              maxLength={3}
+              maxLength={6}
               value={v[k]}
               onChange={(e) => setV({ ...v, [k]: e.target.value.replace(/[^\d]/g, "") })}
             />

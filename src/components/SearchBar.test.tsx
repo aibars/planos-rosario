@@ -29,4 +29,12 @@ describe("SearchBar", () => {
     await userEvent.type(screen.getByLabelText("Manzana"), "2{Enter}");
     expect(onBuscar).toHaveBeenCalledWith({ seccion: "1", manzana: "2", grafico: "", subdivision: "" });
   });
+
+  it("acepta ceros a la izquierda sin truncar (0186 → 186)", async () => {
+    const onBuscar = vi.fn();
+    render(<SearchBar onBuscar={onBuscar} />);
+    await userEvent.type(screen.getByLabelText("Sección"), "08");
+    await userEvent.type(screen.getByLabelText("Manzana"), "0186{Enter}");
+    expect(onBuscar).toHaveBeenCalledWith({ seccion: "8", manzana: "186", grafico: "", subdivision: "" });
+  });
 });

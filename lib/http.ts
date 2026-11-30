@@ -45,7 +45,7 @@ export function _resetRateLimit(): void {
 }
 
 export function rateLimit(req: Request, limit = 60, windowMs = 60_000): Response | null {
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon";
+  const ip = `${new URL(req.url).pathname}|${(req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon"}`;
   const ahora = Date.now();
   let v = ventanas.get(ip);
   if (!v || ahora - v.inicio >= windowMs) {

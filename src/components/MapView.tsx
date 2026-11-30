@@ -41,9 +41,12 @@ function estilo(key: string, estados: Map<string, EstadoParcela>, seleccionada: 
   return base;
 }
 
-function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom, onCargando }: MapViewProps & {
+type Problema = "lejos" | "error" | null;
+
+function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom, onCargando, onProblema }: MapViewProps & {
   onZoom: (z: number) => void;
   onCargando: (n: number) => void;
+  onProblema: (p: Problema) => void;
 }) {
   const map = useMap();
   const capa = useRef<L.GeoJSON | null>(null);
@@ -95,14 +98,13 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
     if (!map.hasLayer(g)) g.addTo(map);
     const b = map.getBounds();
     const tiles = tilesForBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() });
+    onProblema(tiles.length === 0 ? "lejos" : null);
     let pendientes = tiles.length;
     onCargando(pendientes);
     for (const { tx, ty } of tiles) {
       fetchTile(tx, ty)
         .then(agregar)
-        .catch(() => {
-          /* un tile que falla no bloquea el resto; se reintenta al mover el mapa */
-        })
+        .catch(() => onProblema("error")) // fetchTile no cachea errores: se reintenta al mover el mapa
         .finally(() => onCargando(--pendientes));
     }
   };
@@ -142,6 +144,7 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
 export default function MapView(props: MapViewProps) {
   const [zoom, setZoom] = useState(ZOOM_INICIAL);
   const [cargando, setCargando] = useState(0);
+  const [problema, setProblema] = useState<Problema>(null);
   return (
     <div className="mapa">
       <MapContainer center={CENTRO_ROSARIO} zoom={ZOOM_INICIAL} maxZoom={19} zoomControl={false} className="mapa-leaflet">
@@ -150,10 +153,18 @@ export default function MapView(props: MapViewProps) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Parcelas y planos: Municipalidad de Rosario'
           maxZoom={19}
         />
-        <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} />
+        <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} onProblema={setProblema} />
       </MapContainer>
       {zoom < MIN_ZOOM_PARCELAS && <p className="mapa-aviso">Acercate para ver las parcelas</p>}
-      {zoom >= MIN_ZOOM_PARCELAS && cargando > 0 && <p className="mapa-aviso">Cargando parcelas…</p>}
+      {zoom >= MIN_ZOOM_PARCELAS && problema === "lejos" && (
+        <p className="mapa-aviso" role="status">Acercate un poco más para ver las parcelas</p>
+      )}
+      {zoom >= MIN_ZOOM_PARCELAS && problema === "error" && cargando === 0 && (
+        <p className="mapa-aviso" role="status">No se pudieron cargar algunas parcelas. Mové el mapa para reintentar.</p>
+      )}
+      {zoom >= MIN_ZOOM_PARCELAS && !problema && cargando > 0 && (
+        <p className="mapa-aviso" role="status">Cargando parcelas…</p>
+      )}
     </div>
   );
 }

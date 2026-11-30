@@ -17,7 +17,7 @@ export function lonLatToGk(p: [number, number]): [number, number] {
 }
 
 export const TILE_M = 500;
-export const MAX_TILES = 12;
+export const MAX_TILES = 24;
 /** Cubre Rosario con margen: x 5.41–5.46 M, y 6.33–6.38 M. */
 export const TILE_RANGE = { tx: [10820, 10920], ty: [12660, 12760] } as const;
 

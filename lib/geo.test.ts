@@ -42,4 +42,12 @@ describe("tiles", () => {
     expect(isTileInRange(1, 1)).toBe(false);
     expect(isTileInRange(10877, 12711)).toBe(true);
   });
+
+  it("un viewport de escritorio 2200×1440 px a zoom 17 (~1 m/px) carga parcelas", () => {
+    // ~0.0236° de longitud × ~0.0129° de latitud en el centro de Rosario
+    for (const [lon, lat] of [[-60.6393, -32.9468], [-60.651, -32.955], [-60.66, -32.94]]) {
+      const t = tilesForBounds({ west: lon - 0.0118, east: lon + 0.0118, south: lat - 0.0065, north: lat + 0.0065 });
+      expect(t.length).toBeGreaterThan(0);
+    }
+  });
 });
