@@ -88,6 +88,7 @@ permite ver "de un vistazo" qué parcelas tienen planos.
 
 ### Decidido por el usuario
 - Enfoque 1: web propia, publicada en Vercel.
+- **Por ahora sólo local** (2026-11-30): se corre en la máquina del usuario con el dev server de Vite; el deploy a Vercel (y la prueba de alcance desde gru1) queda para más adelante. Las funciones mantienen la firma de Vercel para que publicar no requiera cambios.
 - Uso personal, sin login.
 - **Acceso abierto**: cualquiera con el link puede usarla (los links compartidos funcionan).
   Para cuidar al municipio: caché CDN agresiva (ver abajo), validación estricta de

@@ -4,18 +4,18 @@
 
 **Goal:** Web con mapa de Rosario donde al tocar una parcela se ven sus planos de mensura (info + PDF para ver/descargar) y las parcelas de la manzana se colorean según tengan plano o no.
 
-**Architecture:** SPA Vite + React que dibuja parcelas con Leaflet sobre OpenStreetMap. Tres Vercel Functions (`api/`) hacen de proxy cacheado a los servicios del municipio (WFS de parcelas, búsqueda de planos por catastral, PDFs), porque esos servicios no envían CORS. La lógica pura (normalización, matching, GML, proyección) vive en `lib/` y la comparten front y funciones.
+**Architecture:** SPA Vite + React que dibuja parcelas con Leaflet sobre OpenStreetMap. Tres funciones en `api/` (firma de Vercel Functions: `GET(req: Request): Response`) hacen de proxy a los servicios del municipio (WFS de parcelas, búsqueda de planos por catastral, PDFs), porque esos servicios no envían CORS. **Por ahora se corre sólo local**: un plugin de Vite monta esas funciones como middleware en el dev server (`npm run dev`), de modo que el día que se publique en Vercel funcionan sin cambios. La lógica pura (normalización, matching, GML, proyección) vive en `lib/` y la comparten front y funciones.
 
-**Tech Stack:** Node 24, TypeScript, Vite, React 19, react-leaflet 5 + leaflet 1.9, proj4, fast-xml-parser, Vitest (+ @testing-library/react, jsdom), Vercel Functions (Web `Request`/`Response` signature), Vercel CLI.
+**Tech Stack:** Node 24, TypeScript, Vite, React 19, react-leaflet 5 + leaflet 1.9, proj4, fast-xml-parser, Vitest (+ @testing-library/react, jsdom), funciones con firma Web `Request`/`Response` (compatibles con Vercel Functions), servidas localmente por un plugin de Vite.
 
 **Spec:** `docs/superpowers/specs/2026-11-30-planos-rosario-design.md`
 
 ## Global Constraints
 
 - Uso personal, sin login; acceso **abierto** (los links compartidos funcionan).
-- Región de funciones fijada en `gru1` (São Paulo).
+- **Sólo local por ahora** (decisión del usuario 2026-11-30): no se despliega a Vercel. Se deja `vercel.json` con `regions: ["gru1"]` para el futuro, pero nada del plan depende de Vercel CLI ni de una cuenta.
 - Nunca barrer la ciudad: consultas sólo disparadas por el usuario; parcelas sólo a zoom ≥ 17.
-- Caché CDN: listados de planos 1 día (`86400`), parcelas 7 días (`604800`), PDFs 30 días (`2592000`). Respuestas de error: `Cache-Control: no-store`.
+- Caché CDN (efectiva recién en Vercel; localmente los headers se envían igual): listados de planos 1 día (`86400`), parcelas 7 días (`604800`), PDFs 30 días (`2592000`). Respuestas de error: `Cache-Control: no-store`.
 - Rate limit: 60 requests / minuto / IP por función → `429` con `Retry-After`.
 - El proxy de PDF sólo sirve paths que matcheen `PDF_PATH_RE` (Task 3). Nada de open relay.
 - Correspondencia de campos: plano `division` ↔ parcela `SD`; plano `subDiv` ↔ parcela `SP`. En WFS `"0"` = vacío.
@@ -48,8 +48,10 @@ planos-rosario/
     gml.ts                  # GML de WFS → ParcelaFeature[]
     municipio.ts            # (server) llamadas al municipio con timeout/errores
     http.ts                 # (server) rate limit, respuestas JSON/errores, caché
+  dev/
+    apiPlugin.ts            # plugin de Vite: monta api/*.ts como middleware local
   api/
-    health.ts               # spike de alcance (Task 1), queda como health check
+    health.ts               # chequeo de alcance al municipio
     parcelas.ts             # GET ?tx=&ty=  |  ?s=&m=
     planos.ts               # GET ?s=&m=
     pdf.ts                  # GET ?path=&download=1&nombre=
@@ -65,26 +67,32 @@ planos-rosario/
 
 ---
 
-### Task 1: Scaffold + prueba de alcance desde Vercel (gate)
+### Task 1: Scaffold + servidor local con `/api/*` + chequeo de alcance
 
 **Files:**
-- Create: `package.json`, `tsconfig.json`, `vite.config.ts`, `vercel.json`, `index.html`, `src/main.tsx`, `src/App.tsx`, `api/health.ts`, `lib/municipio.ts` (sólo `BASE` y `UA` por ahora), `.gitignore`
+- Create: `package.json`, `tsconfig.json`, `vite.config.ts`, `dev/apiPlugin.ts`, `vercel.json`, `index.html`, `src/main.tsx`, `src/App.tsx`, `api/health.ts`, `lib/municipio.ts` (sólo `BASE` y `UA` por ahora), `.gitignore`
+- Test: `dev/apiPlugin.test.ts`
 
 **Interfaces:**
-- Produces: `lib/municipio.ts` exporta `BASE = "https://infomapa.rosario.gov.ar"` y `UA = "planos-rosario/1.0 (proyecto personal)"`. Scripts npm: `dev` (`vercel dev`), `build` (`vite build`), `test` (`vitest run`), `typecheck` (`tsc --noEmit`).
+- Produces: `lib/municipio.ts` exporta `BASE = "https://infomapa.rosario.gov.ar"` y `UA = "planos-rosario/1.0 (proyecto personal)"`. Scripts npm: `dev` (`vite`), `build` (`vite build`), `test` (`vitest run`), `typecheck` (`tsc --noEmit`).
+- Produces (`dev/apiPlugin.ts`):
+  - `apiPlugin(): Plugin` — en `configureServer`, para requests cuyo pathname sea `/api/<nombre>` con `<nombre>` ∈ `^[a-z]+$`: carga `api/<nombre>.ts` con `server.ssrLoadModule`, convierte el request Node en `Request`, llama al export con el nombre del método (`GET`) y escribe la `Response`. Sin módulo → 404; sin export para el método → 405; excepción → 500 JSON `{ error }`.
+  - `toWebRequest(req: IncomingMessage): Request` — URL `http://localhost` + `req.url`, método, headers, y `x-forwarded-for` = `req.socket.remoteAddress` si no viene.
+  - `sendWebResponse(res: ServerResponse, r: Response): Promise<void>` — status, headers y body (stream).
 
-- [ ] **Step 1:** Scaffold Vite React-TS en el repo existente (`/Users/agustin/Documents/Repos/planos-rosario`), `"type": "module"`, instalar deps del Tech Stack. `vitest` con `environment: 'jsdom'` para `src/**` y `node` para `lib/**`/`api/**` (via `environmentMatchGlobs` o `// @vitest-environment`). `App.tsx` muestra "Planos Rosario" (placeholder).
-- [ ] **Step 2:** `vercel.json`: `{ "regions": ["gru1"] }` (+ lo mínimo para que Vite sea el framework).
-- [ ] **Step 3:** `api/health.ts` — `export async function GET(): Promise<Response>`; importa `BASE`/`UA` desde `../lib/municipio` (prueba que el bundling de `lib/` funciona) y hace en paralelo, timeout 15 s cada uno:
+- [ ] **Step 1:** Scaffold Vite React-TS en el repo existente (`/Users/agustin/Documents/Repos/planos-rosario`), `"type": "module"`, instalar deps del Tech Stack. `vitest` con `environment: 'jsdom'` para `src/**` y `node` para `lib/**`, `api/**`, `dev/**`. `App.tsx` muestra "Planos Rosario" (placeholder). `vercel.json`: `{ "regions": ["gru1"] }`.
+- [ ] **Step 2: Tests que fallan** (`dev/apiPlugin.test.ts`): `toWebRequest` de un `IncomingMessage` fake con `url "/api/planos?s=8&m=186"` → `new URL(r.url).searchParams.get("s") === "8"`, método `GET`; `sendWebResponse` con `new Response("hola", {status: 201, headers: {"x-a": "1"}})` → el `ServerResponse` fake recibe 201, header `x-a`, body `"hola"`.
+- [ ] **Step 3:** `npx vitest run dev` → FAIL.
+- [ ] **Step 4:** Implementar `dev/apiPlugin.ts` y registrarlo en `vite.config.ts`.
+- [ ] **Step 5:** `npx vitest run dev` → PASS.
+- [ ] **Step 6:** `api/health.ts` — `export async function GET(): Promise<Response>`; importa `BASE`/`UA` desde `../lib/municipio` y hace en paralelo, timeout 15 s cada uno:
   - WFS: `GET ${BASE}/wms/planobase?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature&TYPENAME=Parcelas&MAXFEATURES=1&BBOX=5438500,6355500,5438700,6355700`
   - Planos: `POST ${BASE}/emapa/planos/mensura/buscarPorCatastral.htm` body `seccion=8&manzana=186&grafico=&division=&subDiv=`
   - PDF: `GET ${BASE}/emapa/servlets/verArchivo?path=pl_mens/1953/2808.pdf` (sólo status + content-type, cancelar body)
-  Devuelve JSON `{ region: process.env.VERCEL_REGION, wfs: {ok, status, ms}, planos: {...}, pdf: {...} }`, `Cache-Control: no-store`.
-- [ ] **Step 4:** `npm run build && npm run typecheck` → sin errores.
-- [ ] **Step 5:** Commit `chore: scaffold + health check de alcance al municipio`.
-- [ ] **Step 6:** Deploy preview: `vercel deploy` (requiere que el usuario esté logueado: si no, pedirle `! vercel login`). Luego `vercel curl /api/health --deployment <url>` (el preview tiene Deployment Protection).
-  Expected: `region` = `gru1` y `ok: true` en los tres.
-- [ ] **Step 7: GATE.** Si alguno falla (timeout, 403, conexión rechazada): **detenerse y reportar al usuario** con el JSON; no seguir con las demás tareas.
+  Devuelve JSON `{ wfs: {ok, status, ms}, planos: {...}, pdf: {...} }`, `Cache-Control: no-store`.
+- [ ] **Step 7:** `npm run build && npm run typecheck` → sin errores.
+- [ ] **Step 8:** `npm run dev` (en background) y `curl -s localhost:5173/api/health` → los tres `ok: true`; `curl -s -o /dev/null -w "%{http_code}" localhost:5173/api/noexiste` → `404`; `localhost:5173/` sirve la app.
+- [ ] **Step 9:** Commit `chore: scaffold, servidor local de /api y health check`.
 
 ---
 
@@ -236,10 +244,10 @@ planos-rosario/
 - [ ] **Step 2:** `npx vitest run api lib/http.test.ts` → FAIL.
 - [ ] **Step 3:** Implementar `lib/municipio.ts`, `lib/http.ts` y los tres endpoints.
 - [ ] **Step 4:** Mismo comando → PASS. `npm run typecheck` → OK.
-- [ ] **Step 5:** Prueba real local: `npx vercel dev` y
-  `curl -s "localhost:3000/api/planos?s=8&m=186" | head -c 300` → JSON con plano 762;
-  `curl -sI "localhost:3000/api/pdf?path=pl_mens/1953/2808.pdf"` → 200 `application/pdf`;
-  `curl -s "localhost:3000/api/parcelas?s=1&m=2" | head -c 300` → FeatureCollection.
+- [ ] **Step 5:** Prueba real local: `npm run dev` y
+  `curl -s "localhost:5173/api/planos?s=8&m=186" | head -c 300` → JSON con plano 762;
+  `curl -sI "localhost:5173/api/pdf?path=pl_mens/1953/2808.pdf"` → 200 `application/pdf`;
+  `curl -s "localhost:5173/api/parcelas?s=1&m=2" | head -c 300` → FeatureCollection.
 - [ ] **Step 6:** Commit `feat: funciones proxy de parcelas, planos y PDF`.
 
 ---
@@ -277,7 +285,7 @@ planos-rosario/
 - [ ] **Step 3:** Implementar `src/api.ts`.
 - [ ] **Step 4:** `npx vitest run src/api.test.ts` → PASS.
 - [ ] **Step 5:** Implementar `MapView` con react-leaflet: capa OSM (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`, attribution OSM). En `moveend`/`zoomend` con zoom ≥ 17: `tilesForBounds(map.getBounds())` → `fetchTile` de los que falten → acumular features por key (dedupe). Zoom < 17: ocultar parcelas y mostrar aviso "Acercate para ver las parcelas". Estilo: `con` → relleno verde semitransparente; `sin` → gris; sin estado → sólo borde fino; `seleccionada` → borde azul grueso. Click → `onSelect`. `App.tsx` provisional: layout mapa a pantalla completa y log de la selección.
-- [ ] **Step 6:** Verificación manual con `npx vercel dev`: abrir `localhost:3000`, acercar a zoom 17 en el centro → se dibujan parcelas; click → consola muestra la nomenclatura. Commit `feat: mapa con parcelas por tiles`.
+- [ ] **Step 6:** Verificación manual con `npm run dev`: abrir `localhost:5173`, acercar a zoom 17 en el centro → se dibujan parcelas; click → consola muestra la nomenclatura. Commit `feat: mapa con parcelas por tiles`.
 
 ---
 
@@ -306,7 +314,7 @@ planos-rosario/
 - [ ] **Step 2:** `npx vitest run src` → FAIL.
 - [ ] **Step 3:** Implementar hook y componentes. En `App.tsx`: estado `seleccionada: ParcelaFeature | null`; `useManzana(sel.seccion, sel.manzana)`; `estados` = `con` para `parcelasConPlano(...)`, `sin` para el resto de las parcelas de manzanas ya consultadas (acumular entre manzanas en un `Map`); `Legend` con "Tiene plano asociado" / "Ningún plano la cita directamente" / "Sin consultar". Layout desktop: mapa + panel derecho 380 px; ≤ 768 px: panel como bottom sheet (máx. 60 vh, scroll interno, se cierra con ✕).
 - [ ] **Step 4:** `npx vitest run src` → PASS; `npm run typecheck` → OK.
-- [ ] **Step 5:** Verificación manual (`npx vercel dev`): tocar una parcela de Sec 8 · Mz 186 → panel con plano Nº 762 (1937) en ≤ ~2 s, manzana coloreada; "Ver" abre el visor con el PDF; "Descargar" baja `plano-mensura-762-1937.pdf`. Con DevTools en modo celular, "Ver" abre pestaña nueva y el panel es bottom sheet.
+- [ ] **Step 5:** Verificación manual (`npm run dev`): tocar una parcela de Sec 8 · Mz 186 → panel con plano Nº 762 (1937) en ≤ ~2 s, manzana coloreada; "Ver" abre el visor con el PDF; "Descargar" baja `plano-mensura-762-1937.pdf`. Con DevTools en modo celular, "Ver" abre pestaña nueva y el panel es bottom sheet.
 - [ ] **Step 6:** Commit `feat: panel de planos, visor PDF y coloreo por manzana`.
 
 ---
@@ -332,27 +340,24 @@ planos-rosario/
 - [ ] **Step 2:** `npx vitest run src/url.test.ts src/components/SearchBar.test.tsx` → FAIL.
 - [ ] **Step 3:** Implementar. En `App.tsx`: al buscar (o al cargar con querystring) → `fetchManzana(s,m)`; si hay gráfico, seleccionar la parcela que coincida (si hay varias subdivisiones y no se indicó, la primera ordenada; si no existe, panel de la manzana con aviso "No se encontró el gráfico N en esta manzana" y sus planos en "Otros planos"); `focus` = bounds de la parcela (o de la manzana); si la manzana no tiene parcelas → mensaje "No se encontró la manzana". Cada selección actualiza la URL con `history.replaceState(null, "", writeSeleccion(sel))`.
 - [ ] **Step 4:** Mismo comando de tests → PASS; `npm test` completo → PASS.
-- [ ] **Step 5:** Verificación manual: abrir `localhost:3000/?s=8&m=186&g=1` → el mapa centra la parcela y el panel muestra el plano 762; buscar `1 / 2 / 26` → selecciona 26/1.
+- [ ] **Step 5:** Verificación manual: abrir `localhost:5173/?s=8&m=186&g=1` → el mapa centra la parcela y el panel muestra el plano 762; buscar `1 / 2 / 26` → selecciona 26/1.
 - [ ] **Step 6:** Commit `feat: búsqueda por nomenclatura y links compartibles`.
 
 ---
 
-### Task 9: Deploy a producción y verificación end-to-end
+### Task 9: Verificación end-to-end local + README
 
 **Files:**
-- Create: `README.md` (qué es, cómo correr local, endpoints, origen de datos y aviso de que depende de servicios municipales)
+- Create: `README.md` (qué es, cómo correr local con `npm install && npm run dev`, endpoints, origen de datos, aviso de que depende de servicios municipales, y nota de que está listo para Vercel con `vercel deploy` cuando se quiera)
 
 - [ ] **Step 1:** `npm test && npm run typecheck && npm run build` → todo OK.
-- [ ] **Step 2:** `vercel deploy --prod` → URL de producción.
-- [ ] **Step 3:** Verificación contra producción:
-  - `curl -s "<prod>/api/health"` → `region: "gru1"`, los tres `ok: true`.
-  - `curl -sI "<prod>/api/planos?s=8&m=186"` dos veces → la segunda con `x-vercel-cache: HIT`.
-  - `curl -s -o /dev/null -w "%{http_code}" "<prod>/api/pdf?path=../../etc/passwd"` → `400`.
-  - En el navegador (desktop y celular real si es posible): flujo Sec 8 · Mz 186 → plano 762 → Ver y Descargar; link `?s=1&m=2&g=26` funciona en otra sesión.
-- [ ] **Step 4:** Commit `docs: README` y reportar al usuario la URL de producción.
-
----
+- [ ] **Step 2:** Con `npm run dev`:
+  - `curl -s localhost:5173/api/health` → los tres `ok: true`.
+  - `curl -sI "localhost:5173/api/planos?s=8&m=186"` → 200, `cache-control` con `s-maxage=86400`.
+  - `curl -s -o /dev/null -w "%{http_code}" "localhost:5173/api/pdf?path=../../etc/passwd"` → `400`.
+  - En el navegador (y en modo celular de DevTools): flujo Sec 8 · Mz 186 → plano 762 → Ver y Descargar; abrir `localhost:5173/?s=1&m=2&g=26` en pestaña nueva → selecciona 26/1.
+- [ ] **Step 3:** Commit `docs: README` y reportar al usuario cómo correrlo.
 
 ## Self-review notes
 
-- Spec coverage: mapa + parcelas (T6), click → panel con planos (T7), Ver/Descargar (T7), mensaje sin planos (T7), coloreo por manzana (T7), otros planos de la manzana (T7), búsqueda por nomenclatura (T8), mobile (T7), Vercel + gru1 + prueba de alcance (T1, T9), caché y rate limit y validación (T5), URL compartible (T8), errores con reintentar (T5, T7). Fuera de v1 según spec: planos de obra/históricos, geocodificador por dirección (dejado a criterio; no incluido en este plan), botón "analizar manzanas visibles" (extra opcional; no incluido).
+- Spec coverage: mapa + parcelas (T6), click → panel con planos (T7), Ver/Descargar (T7), mensaje sin planos (T7), coloreo por manzana (T7), otros planos de la manzana (T7), búsqueda por nomenclatura (T8), mobile (T7), servidor local + chequeo de alcance (T1, T9; deploy a Vercel postergado por decisión del usuario), caché y rate limit y validación (T5), URL compartible (T8), errores con reintentar (T5, T7). Fuera de v1 según spec: planos de obra/históricos, geocodificador por dirección (dejado a criterio; no incluido en este plan), botón "analizar manzanas visibles" (extra opcional; no incluido).
