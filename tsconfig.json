@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "lib", "api", "dev", "vite.config.ts", "vitest.setup.ts"]
+  "include": ["src", "lib", "api", "dev", "test", "vite.config.ts", "vitest.setup.ts"]
 }
