@@ -20,8 +20,10 @@ export default function ParcelPanel({ parcela, manzana, onVerPdf, onClose, aviso
   const [verOtros, setVerOtros] = useState(false);
   if (!parcela) return null;
 
-  const propios = manzana.status === "ok" ? planosDeParcela(parcela, manzana.planos) : [];
-  const otros = manzana.status === "ok" ? otrosPlanosDeManzana(manzana.parcelas.map((f) => f.properties), manzana.planos) : [];
+  const ok = manzana.status === "ok";
+  const esManzana = !parcela.grafico; // búsqueda sólo por sección + manzana
+  const propios = !ok ? [] : esManzana ? manzana.planos : planosDeParcela(parcela, manzana.planos);
+  const otros = !ok || esManzana ? [] : otrosPlanosDeManzana(manzana.parcelas.map((f) => f.properties), manzana.planos);
   const titulo = formatNomenclatura(parcela);
 
   return (
@@ -29,7 +31,11 @@ export default function ParcelPanel({ parcela, manzana, onVerPdf, onClose, aviso
       <header className="panel-cabecera">
         <div>
           <h2 className="panel-titulo">{titulo}</h2>
-          {manzana.status === "ok" && parcela.grafico && <p className="panel-cuenta">{cantidad(propios.length)}</p>}
+          {ok && (
+            <p className="panel-cuenta">
+              {esManzana ? `${cantidad(propios.length)} en esta manzana` : cantidad(propios.length)}
+            </p>
+          )}
         </div>
         <button type="button" className="boton-icono" onClick={onClose} aria-label="Cerrar">
           ✕
@@ -47,7 +53,10 @@ export default function ParcelPanel({ parcela, manzana, onVerPdf, onClose, aviso
             </button>
           </div>
         )}
-        {manzana.status === "ok" && parcela.grafico && propios.length === 0 && (
+        {ok && esManzana && propios.length === 0 && (
+          <p className="panel-estado">Esta manzana no tiene planos de mensura registrados</p>
+        )}
+        {ok && !esManzana && propios.length === 0 && (
           <p className="panel-estado">
             {otros.length
               ? "No hay planos que citen esta parcela; revisá 'Otros planos de esta manzana'"
