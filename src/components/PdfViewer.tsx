@@ -3,6 +3,7 @@ import type { ArchivoPlano, Plano } from "../../lib/types";
 import { nombreDescarga } from "../../lib/planos";
 import { pdfUrl } from "../api";
 import { cargarPdf, type DocumentoPdf } from "../pdf";
+import Icono from "./Icono";
 
 interface Props {
   plano: Plano;
@@ -74,23 +75,23 @@ export default function PdfViewer({ plano, archivo, onClose }: Props) {
           <div className="visor-acciones">
             <div className="visor-zoom" role="group" aria-label="Zoom">
               <button type="button" className="boton-icono" onClick={() => setZoom((z) => z - 1)} disabled={zoom === 0} aria-label="Alejar">
-                −
+                <Icono nombre="menos" />
               </button>
               <button type="button" className="boton-icono visor-zoom-nivel" onClick={() => setZoom(0)} disabled={zoom === 0} aria-label="Ajustar al ancho">
                 {Math.round(ZOOMS[zoom] * 100)}%
               </button>
               <button type="button" className="boton-icono" onClick={() => setZoom((z) => z + 1)} disabled={zoom === ZOOMS.length - 1} aria-label="Acercar">
-                +
+                <Icono nombre="mas" />
               </button>
             </div>
             <a className="boton" href={url} target="_blank" rel="noopener">
               Abrir en pestaña nueva
             </a>
-            <a className="boton" href={pdfUrl(archivo.path, { download: true, nombre: nombreDescarga(plano, archivo) })}>
+            <a className="boton boton-primario" href={pdfUrl(archivo.path, { download: true, nombre: nombreDescarga(plano, archivo) })}>
               Descargar
             </a>
             <button ref={cerrar} type="button" className="boton-icono" onClick={onClose} aria-label="Cerrar visor">
-              ✕
+              <Icono nombre="cerrar" />
             </button>
           </div>
         </header>

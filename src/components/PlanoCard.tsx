@@ -9,6 +9,11 @@ interface Props {
   esPantallaChica: boolean;
 }
 
+/** Códigos tipo CARGA_MASIVA_DEL_7/3/2014: que corten sólo después de "_" o "/". */
+function conCortes(texto: string) {
+  return texto.split(/(?<=[_/])/).flatMap((parte, i) => (i ? [<wbr key={i} />, parte] : [parte]));
+}
+
 export default function PlanoCard({ plano, onVer, esPantallaChica }: Props) {
   const varios = plano.archivos.length > 1;
   return (
@@ -17,7 +22,7 @@ export default function PlanoCard({ plano, onVer, esPantallaChica }: Props) {
         <h3 className="plano-numero">Nº {plano.numero}</h3>
         {plano.anio && <span className="plano-anio">{plano.anio}</span>}
       </header>
-      {plano.tipo && <p className="plano-tipo">{plano.tipo}</p>}
+      {plano.tipo && <p className="plano-tipo"><span className="etiqueta">{plano.tipo}</span></p>}
       <dl className="plano-datos">
         {plano.fechaInscripcion && (
           <>
@@ -42,7 +47,7 @@ export default function PlanoCard({ plano, onVer, esPantallaChica }: Props) {
         {plano.observaciones && (
           <>
             <dt>Observaciones</dt>
-            <dd>{plano.observaciones}</dd>
+            <dd>{conCortes(plano.observaciones)}</dd>
           </>
         )}
         <dt>Cubre</dt>

@@ -48,7 +48,7 @@ export default function SearchBar({ onBuscar }: Props) {
             />
           </label>
         ))}
-        <button type="submit" className="boton boton-primario">
+        <button type="submit" className="boton boton-accion">
           Buscar
         </button>
       </div>

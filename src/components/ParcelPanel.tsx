@@ -4,6 +4,7 @@ import { formatNomenclatura, otrosPlanosDeManzana, planosDeParcela } from "../..
 import type { EstadoManzana } from "../useManzana";
 import { useEsPantallaChica } from "../useEsPantallaChica";
 import PlanoCard from "./PlanoCard";
+import Icono from "./Icono";
 
 interface Props {
   parcela: Nomenclatura | null;
@@ -38,7 +39,7 @@ export default function ParcelPanel({ parcela, manzana, onVerPdf, onClose, aviso
           )}
         </div>
         <button type="button" className="boton-icono" onClick={onClose} aria-label="Cerrar">
-          ✕
+          <Icono nombre="cerrar" />
         </button>
       </header>
 
@@ -74,7 +75,8 @@ export default function ParcelPanel({ parcela, manzana, onVerPdf, onClose, aviso
               aria-expanded={verOtros}
               onClick={() => setVerOtros((v) => !v)}
             >
-              Otros planos de esta manzana ({otros.length})
+              <span>Otros planos de esta manzana ({otros.length})</span>
+              <Icono nombre="abajo" />
             </button>
             {verOtros && (
               <div className="otros-lista">

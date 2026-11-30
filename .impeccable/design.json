@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:12:33+00:00",
+  "title": "Design System: Planos de mensura · Rosario",
+  "extensions": {
+    "colorMeta": {
+      "azul": {
+        "role": "primary",
+        "displayName": "Azul Rosario",
+        "canonical": "oklch(26.9% 0.083 253)",
+        "cssVar": "--azul",
+        "tonalRamp": [
+          "#040c15",
+          "#15263a",
+          "#294463",
+          "#3e638f",
+          "#5e85b3",
+          "#82a8d6",
+          "#aeccf0",
+          "#dcf1ff"
+        ]
+      },
+      "azul-hover": {
+        "role": "primary",
+        "displayName": "Azul Rosario profundo",
+        "canonical": "oklch(35.2% 0.125 257)",
+        "cssVar": "--azul-hover",
+        "tonalRamp": [
+          "#030b1b",
+          "#0e2544",
+          "#1e4273",
+          "#2f61a5",
+          "#4f83cc",
+          "#73a7ef",
+          "#a3ccff",
+          "#d4f1ff"
+        ]
+      },
+      "accion": {
+        "role": "primary",
+        "displayName": "Azul acción",
+        "canonical": "oklch(52.2% 0.177 256)",
+        "cssVar": "--accion",
+        "tonalRamp": [
+          "#000a21",
+          "#002351",
+          "#003f87",
+          "#005dc1",
+          "#2b81e9",
+          "#56a6ff",
+          "#90ccff",
+          "#c8f2ff"
+        ]
+      },
+      "accion-hover": {
+        "role": "primary",
+        "displayName": "Azul acción oscuro",
+        "canonical": "oklch(41.5% 0.114 256)",
+        "cssVar": "--accion-hover",
+        "tonalRamp": [
+          "#030b19",
+          "#102542",
+          "#20426f",
+          "#3362a0",
+          "#5384c6",
+          "#77a7e9",
+          "#a6ccff",
+          "#d6f1ff"
+        ]
+      },
+      "menta": {
+        "role": "secondary",
+        "displayName": "Menta foco",
+        "canonical": "oklch(81.0% 0.100 168)",
+        "cssVar": "--menta",
+        "tonalRamp": [
+          "#000f09",
+          "#012d20",
+          "#024e3a",
+          "#057357",
+          "#399577",
+          "#63b89a",
+          "#9ad9c0",
+          "#cffae8"
+        ]
+      },
+      "menta-oscuro": {
+        "role": "secondary",
+        "displayName": "Menta profunda",
+        "canonical": "oklch(57.5% 0.103 167)",
+        "cssVar": "--menta-oscuro",
+        "tonalRamp": [
+          "#000f08",
+          "#002d1f",
+          "#004f39",
+          "#007355",
+          "#369675",
+          "#62b998",
+          "#99d9bf",
+          "#cffae7"
+        ]
+      },
+      "celeste": {
+        "role": "tertiary",
+        "displayName": "Celeste aviso",
+        "canonical": "oklch(94.0% 0.031 245)",
+        "cssVar": "--celeste",
+        "tonalRamp": [
+          "#080c0f",
+          "#1f262d",
+          "#38444e",
+          "#536372",
+          "#748594",
+          "#96a7b7",
+          "#becbd7",
+          "#e6f0f8"
+        ]
+      },
+      "negro": {
+        "role": "neutral",
+        "displayName": "Negro GOV.UK",
+        "canonical": "oklch(15.3% 0.002 197)",
+        "cssVar": "--negro",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#414242",
+          "#606161",
+          "#818383",
+          "#a4a5a5",
+          "#c8c9c9",
+          "#edefef"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "canonical": "oklch(37.1% 0.007 264)",
+        "cssVar": "--texto",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5aa",
+          "#c7c9ce",
+          "#eceef4"
+        ]
+      },
+      "texto-suave": {
+        "role": "neutral",
+        "displayName": "Gris pizarra",
+        "canonical": "oklch(46.4% 0.003 265)",
+        "cssVar": "--texto-suave",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#414244",
+          "#606163",
+          "#818284",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#edeef1"
+        ]
+      },
+      "gris": {
+        "role": "neutral",
+        "displayName": "Gris papel",
+        "canonical": "oklch(96.2% 0.002 68)",
+        "cssVar": "--gris",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262524",
+          "#434241",
+          "#626160",
+          "#838281",
+          "#a6a5a4",
+          "#cac9c8",
+          "#efeeed"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Gris línea",
+        "canonical": "oklch(76.8% 0.004 237)",
+        "cssVar": "--linea",
+        "tonalRamp": [
+          "#090b0d",
+          "#232527",
+          "#404244",
+          "#5f6263",
+          "#808385",
+          "#a2a5a7",
+          "#c6cacc",
+          "#eceff1"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "cssVar": "--blanco",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Rojo error",
+        "canonical": "oklch(57.3% 0.199 32)",
+        "cssVar": "--error",
+        "tonalRamp": [
+          "#1e0100",
+          "#4c0300",
+          "#7f0800",
+          "#b61100",
+          "#e04229",
+          "#ff6d53",
+          "#ffa48d",
+          "#ffd6c5"
+        ]
+      },
+      "error-sobre-azul": {
+        "role": "error",
+        "displayName": "Rojo claro sobre azul",
+        "canonical": "oklch(84.5% 0.085 31)",
+        "cssVar": "--error-sobre-azul",
+        "tonalRamp": [
+          "#140705",
+          "#381c17",
+          "#60342d",
+          "#8b4e44",
+          "#b06f63",
+          "#d39286",
+          "#efbbb1",
+          "#ffe5de"
+        ]
+      }
+    },
+    "mapColors": {
+      "source": "src/components/MapView.tsx COLOR",
+      "base": {
+        "color": "#00264D",
+        "weight": 0.8,
+        "opacity": 0.55,
+        "fillOpacity": 0.04
+      },
+      "con": {
+        "fill": "#7CD6B5",
+        "fillOpacity": 0.6,
+        "stroke": "#2A8C6C",
+        "opacity": 0.9
+      },
+      "sin": {
+        "fill": "#B1B4B6",
+        "fillOpacity": 0.45,
+        "stroke": "#58595B",
+        "opacity": 0.8
+      },
+      "seleccion": {
+        "stroke": "#0066CC",
+        "weight": 3.5,
+        "opacity": 1
+      },
+      "tiles": "filter: grayscale(1) contrast(0.9) brightness(1.08); opacity: 0.7"
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Número de plano",
+        "purpose": "Nº del plano en la ficha."
+      },
+      "headline": {
+        "displayName": "Título de panel",
+        "purpose": "Nomenclatura en la cabecera del panel; la pregunta de la franja usa 700."
+      },
+      "title": {
+        "displayName": "Nombre",
+        "purpose": "Nombre de la herramienta y título del visor."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto base con cifras tabulares."
+      },
+      "data": {
+        "displayName": "Datos",
+        "purpose": "Grilla de datos, ayudas, avisos."
+      },
+      "button": {
+        "displayName": "Botón",
+        "purpose": "Botones de texto, en mayúscula."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos SEC/MZ/GR/SD, en mayúscula."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra",
+        "value": "0 2px 6px rgb(11 12 12 / 0.16)",
+        "purpose": "Leyenda, aviso flotante, hojas del PDF."
+      },
+      {
+        "name": "hoja-inferior",
+        "value": "0 -6px 24px rgb(0 38 77 / 0.2)",
+        "purpose": "Panel como hoja inferior en celular."
+      },
+      {
+        "name": "visor",
+        "value": "0 8px 32px rgb(11 12 12 / 0.3)",
+        "purpose": "Diálogo del visor PDF."
+      },
+      {
+        "name": "foco-subrayado",
+        "value": "0 3px #0b0c0c",
+        "purpose": "Subrayado negro del foco de botones (rosario.gob.ar)."
+      }
+    ],
+    "focus": [
+      {
+        "name": "foco-boton",
+        "value": "background: var(--menta); border-color: var(--menta); color: var(--negro); box-shadow: 0 3px var(--negro)"
+      },
+      {
+        "name": "foco-campo",
+        "value": "outline: 3px solid var(--menta); box-shadow: inset 0 0 0 2px var(--negro)"
+      },
+      {
+        "name": "foco-global",
+        "value": "outline: 3px solid var(--menta); outline-offset: 0"
+      }
+    ],
+    "motion": [
+      {
+        "name": "estado",
+        "value": "150ms ease-out",
+        "purpose": "Fondo y color de botones."
+      },
+      {
+        "name": "chevron",
+        "value": "transform 200ms ease-out",
+        "purpose": "Rotación 180° del chevron de Otros planos."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none; animation: none",
+        "purpose": "Con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular",
+        "value": "768px",
+        "purpose": "max-width: hoja inferior, búsqueda compacta."
+      }
+    ],
+    "layout": {
+      "panel-w": "400px",
+      "cabecera": "56px (48px celular)",
+      "hojaMaxHeight": "60vh",
+      "veloVisor": "rgb(0 38 77 / 0.6)"
+    }
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "boton-primario",
+      "description": "Abre el PDF del plano (\"Ver plano\").",
+      "html": "<button class=\"ds-boton-primario\">Ver plano</button>",
+      "css": ".ds-boton-primario{font-family:var(--raleway);font-size:14px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:var(--radio);cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out;background:var(--azul);color:var(--blanco);border:1px solid var(--azul);} .ds-boton-primario:hover{background:var(--azul-hover);} .ds-boton-primario:focus-visible{outline:3px solid transparent;background:var(--menta);border-color:var(--menta);color:var(--negro);box-shadow:0 3px var(--negro);}"
+    },
+    {
+      "name": "Botón claro",
+      "kind": "button",
+      "refersTo": "boton",
+      "description": "Acción secundaria: Descargar, Reintentar.",
+      "html": "<button class=\"ds-boton\">Descargar</button>",
+      "css": ".ds-boton{font-family:var(--raleway);font-size:14px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:var(--radio);cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out;background:var(--blanco);color:var(--azul);border:1px solid var(--azul);} .ds-boton:hover{background:var(--celeste);} .ds-boton:focus-visible{outline:3px solid transparent;background:var(--menta);border-color:var(--menta);color:var(--negro);box-shadow:0 3px var(--negro);}"
+    },
+    {
+      "name": "Botón de acción",
+      "kind": "button",
+      "refersTo": "boton-accion",
+      "description": "Dispara la búsqueda en la franja azul.",
+      "html": "<button class=\"ds-boton-accion\">Buscar</button>",
+      "css": ".ds-boton-accion{font-family:var(--raleway);font-size:14px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:var(--radio);cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out;min-height:42px;background:var(--accion);color:var(--blanco);border:1px solid var(--accion);} .ds-boton-accion:hover{background:var(--accion-hover);border-color:var(--accion-hover);} .ds-boton-accion:focus-visible{outline:3px solid transparent;background:var(--menta);border-color:var(--menta);color:var(--negro);box-shadow:0 3px var(--negro);}"
+    },
+    {
+      "name": "Botón de ícono",
+      "kind": "button",
+      "refersTo": "boton-icono",
+      "description": "Cerrar panel, zoom del visor.",
+      "html": "<button class=\"ds-boton-icono\" aria-label=\"Cerrar\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>",
+      "css": ".ds-boton-icono{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;color:var(--azul);background:transparent;border:1px solid transparent;border-radius:var(--radio);cursor:pointer;transition:background-color 150ms ease-out;} .ds-boton-icono:hover{background:var(--celeste);} .ds-boton-icono:focus-visible{outline:3px solid transparent;background:var(--menta);border-color:var(--menta);color:var(--negro);box-shadow:0 3px var(--negro);}"
+    },
+    {
+      "name": "Campo de nomenclatura",
+      "kind": "input",
+      "refersTo": "campo-nomenclatura",
+      "description": "Campo recto Sec/Mz/Gr/Sd sobre la franja azul.",
+      "html": "<div class=\"ds-franja\"><label class=\"ds-campo\"><span class=\"ds-campo-label\">Sec</span><input value=\"8\"></label><label class=\"ds-campo\"><span class=\"ds-campo-label\">Mz</span><input value=\"186\"></label></div>",
+      "css": ".ds-franja{display:flex;gap:8px;padding:16px 24px 18px;background:var(--azul);color:var(--blanco);} .ds-campo{display:grid;gap:4px;} .ds-campo-label{font-family:var(--raleway);font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;} .ds-campo input{width:64px;height:42px;padding:4px 8px;font-family:var(--open);font-size:17px;text-align:center;color:var(--negro);background:var(--blanco);border:1px solid var(--blanco);border-radius:0;} .ds-campo input:focus-visible{outline:3px solid var(--menta);outline-offset:0;box-shadow:inset 0 0 0 2px var(--negro);}"
+    },
+    {
+      "name": "Etiqueta de tipo",
+      "kind": "chip",
+      "refersTo": "etiqueta",
+      "description": "Tipo de plano o aclaración No oficial.",
+      "html": "<span class=\"ds-etiqueta\">Mensura</span>",
+      "css": ".ds-etiqueta{display:inline-block;padding:4px 8px;font-family:var(--raleway);font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--blanco);background:var(--azul);}"
+    },
+    {
+      "name": "Ficha con doble filete",
+      "kind": "custom",
+      "refersTo": "plano",
+      "description": "Firma del sistema: barra gruesa corta sobre línea fina encabezando cada plano.",
+      "html": "<article class=\"ds-plano\"><header class=\"ds-plano-cab\"><h3 class=\"ds-plano-num\">Nº 762</h3><span class=\"ds-plano-anio\">1937</span></header><dl class=\"ds-plano-datos\"><dt>Inscripto</dt><dd>10/02/1937</dd><dt>Cubre</dt><dd>Sec 8 · Mz 186 · Gr 1</dd></dl></article>",
+      "css": ".ds-plano{padding:24px 0 8px;font-family:var(--open);font-variant-numeric:lining-nums tabular-nums;} .ds-plano-cab{position:relative;display:flex;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid var(--negro);} .ds-plano-cab::before{content:\"\";position:absolute;left:0;top:-3px;width:42%;height:4px;background:var(--negro);} .ds-plano-num{margin:0;font-family:var(--raleway);font-size:28px;font-weight:800;line-height:1;color:var(--azul);letter-spacing:-0.01em;} .ds-plano-anio{font-family:var(--raleway);font-size:18px;font-weight:600;color:var(--texto-suave);} .ds-plano-datos{display:grid;grid-template-columns:7.5rem 1fr;gap:4px 12px;margin:14px 0 16px;font-size:14px;color:var(--texto);} .ds-plano-datos dt{color:var(--texto-suave);} .ds-plano-datos dd{margin:0;}"
+    },
+    {
+      "name": "Cabecera no oficial",
+      "kind": "nav",
+      "refersTo": "cabecera",
+      "description": "Cabecera blanca con filete azul y aclaración de herramienta no oficial.",
+      "html": "<header class=\"ds-cabecera\"><span class=\"ds-cabecera-nombre\">Planos de mensura · Rosario</span><span class=\"ds-cabecera-aviso\"><strong>Herramienta no oficial</strong> · usa datos públicos del infomapa municipal</span></header>",
+      "css": ".ds-cabecera{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 24px;background:var(--blanco);border-bottom:2px solid var(--azul);} .ds-cabecera-nombre{font-family:var(--raleway);font-size:22px;font-weight:800;line-height:1.1;color:var(--azul);letter-spacing:-0.01em;} .ds-cabecera-aviso{font-family:var(--open);font-size:13px;color:var(--texto-suave);} .ds-cabecera-aviso strong{font-weight:700;color:var(--negro);}"
+    },
+    {
+      "name": "Aviso informativo",
+      "kind": "card",
+      "refersTo": "panel-aviso",
+      "description": "Aviso celeste dentro del panel.",
+      "html": "<p class=\"ds-aviso\">El municipio tarda en responder; seguimos buscando.</p>",
+      "css": ".ds-aviso{margin:0;padding:10px 14px;background:var(--celeste);color:var(--texto);font-family:var(--open);font-size:14px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El trámite de la ciudad",
+    "overview": "**Creative North Star: \"El trámite de la ciudad\"**\n\nLa herramienta se ve como un trámite más de rosario.gob.ar, la base GOV.UK que usa la Municipalidad: cabecera blanca con filete azul, franja azul de búsqueda, títulos en Raleway pesada, datos en Open Sans, botones en mayúscula y foco menta. No es un visor GIS genérico: el mapa queda apagado en gris para que las parcelas consultadas y la ficha del plano sean lo único con color.\n\nLa densidad es de oficina: datos en 14px en grilla de dos columnas, fichas apiladas en un panel acoplado de 400px, todo plano y con filetes en vez de tarjetas. El color se usa como señal (azul para institución y acción, menta para \"tiene plano\" y para el foco), nunca como decoración.\n\nEs una herramienta **no oficial**: toma colores, tipografías y componentes del sitio municipal, pero nunca el escudo, la marca ni el wordmark rosario.gob.ar, y siempre muestra la aclaración \"Herramienta no oficial\" en la cabecera.",
+    "keyCharacteristics": [
+      "Cabecera blanca con borde inferior azul de 2px y aclaración de herramienta no oficial a la derecha.",
+      "Franja azul Rosario de ancho completo con la búsqueda por Sec / Mz / Gr / Sd.",
+      "Doble filete (barra negra gruesa y corta sobre línea fina) encabezando cada ficha de plano y la sección \"Otros planos\".",
+      "Mapa base en escala de grises; color reservado a las parcelas y la selección.",
+      "Foco menta con subrayado negro, heredado de rosario.gob.ar."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Mapa Apagado",
+        "body": "Las teselas del mapa base van en escala de grises (`grayscale(1) contrast(0.9) brightness(1.08)`, opacidad 0.7). Todo el color del mapa pertenece a los datos: menta = tiene plano, gris = ningún plano la cita, contorno azul tenue = sin consultar, azul acción = seleccionada.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de los Dos Azules",
+        "body": "Azul Rosario es institución y contenido (títulos, primario, etiquetas); azul acción es el disparador y la selección. No intercambiarlos.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Error que Contrasta",
+        "body": "Sobre fondo azul, el error usa `--error-sobre-azul`; `--error` sólo sobre blanco o gris.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de la Cifra Tabular",
+        "body": "Todo el sistema hereda `lining-nums tabular-nums`: números de plano, fechas y nomenclaturas se alinean en columna.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Mayúscula Funcional",
+        "body": "La mayúscula espaciada es para botones, rótulos de campo y etiquetas de dato (tipo de plano, \"No oficial\"). Nunca para un texto decorativo sobre un título.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Filete antes que la Sombra",
+        "body": "Cabecera, panel, fichas y barra del visor se separan con bordes (2px azul, 1px gris línea, doble filete negro), no con sombras ni tarjetas.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** mostrar siempre \"Herramienta no oficial\" en la cabecera (o la etiqueta \"No oficial\" en celular).",
+      "**Do** encabezar cada bloque de contenido del panel con el doble filete negro (barra de 4px al 42% sobre línea de 1px).",
+      "**Do** usar el foco menta de rosario.gob.ar: outline de 3px en campos, fondo menta con subrayado negro de 3px en botones.",
+      "**Do** reservar el azul acción para el disparador de búsqueda y la parcela seleccionada.",
+      "**Do** mantener el mapa base en grises y dejar el color para los estados de parcela.",
+      "**Do** escribir botones en Raleway 700 mayúscula con radio de 5px, y datos en Open Sans 14px."
+    ],
+    "donts": [
+      "**Don't** usar el escudo, la marca ni el wordmark rosario.gob.ar, ni nada que haga pasar la herramienta por oficial.",
+      "**Don't** convertir el panel de resultados en una tarjeta flotante sobre el mapa: en escritorio se acopla a la derecha con 400px y borde izquierdo.",
+      "**Don't** redondear campos, etiquetas ni contenedores: el radio de 5px es sólo de botones y aviso flotante.",
+      "**Don't** usar `--error` sobre la franja azul ni la menta profunda como color de texto.",
+      "**Don't** poner textos en mayúscula espaciada sobre los títulos como decoración."
+    ]
+  }
+}

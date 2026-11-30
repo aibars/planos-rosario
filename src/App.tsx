@@ -88,14 +88,29 @@ export default function App() {
 
   return (
     <div className={`app${seleccion ? " app-con-panel" : ""}`}>
-      <MapView estados={estados} seleccionada={selKey} manzanaExtra={manzanaExtra} focus={focus} onSelect={onSelect} />
-      <div className="marca">
-        <h1 className="marca-titulo">Planos de mensura · Rosario</h1>
-        <p className="marca-ayuda">Tocá una parcela o buscala por su nomenclatura.</p>
+      <header className="cabecera">
+        <h1 className="cabecera-nombre">
+          Planos de mensura · Rosario
+        </h1>
+        <p className="cabecera-aviso">
+          <strong className="cabecera-largo">Herramienta no oficial</strong>
+          <strong className="cabecera-corto">No oficial</strong>
+          <span className="cabecera-fuente"> · usa datos públicos del infomapa municipal</span>
+        </p>
+      </header>
+      <section className="busqueda" aria-labelledby="busqueda-titulo">
+        <div className="busqueda-texto">
+          <h2 className="busqueda-titulo" id="busqueda-titulo">¿Qué parcela buscás?</h2>
+          <p className="busqueda-ayuda">Ingresá su nomenclatura o tocala en el mapa.</p>
+          <p className="busqueda-ayuda-corta">Ingresá Sec / Mz / Gr / Sd o tocá el mapa</p>
+        </div>
         <SearchBar onBuscar={buscar} />
+      </section>
+      <div className="trabajo">
+        <MapView estados={estados} seleccionada={selKey} manzanaExtra={manzanaExtra} focus={focus} onSelect={onSelect} />
         <Legend />
+        <ParcelPanel parcela={seleccion} manzana={manzana} onVerPdf={(plano, archivo) => setPdf({ plano, archivo })} onClose={cerrar} aviso={aviso} />
       </div>
-      <ParcelPanel parcela={seleccion} manzana={manzana} onVerPdf={(plano, archivo) => setPdf({ plano, archivo })} onClose={cerrar} aviso={aviso} />
       {pdf && <PdfViewer plano={pdf.plano} archivo={pdf.archivo} onClose={() => setPdf(null)} />}
     </div>
   );

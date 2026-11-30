@@ -19,11 +19,14 @@ export interface MapViewProps {
   onSelect: (p: ParcelaFeature) => void;
 }
 
+// Paleta de rosario.gob.ar (ver src/styles.css).
 const COLOR = {
-  tinta: "#1F2A44",
-  con: "#2F7D5B",
-  sin: "#8A8F98",
-  sello: "#B3261E",
+  tinta: "#00264D",
+  con: "#7CD6B5",
+  conBorde: "#2A8C6C",
+  sin: "#B1B4B6",
+  sinBorde: "#58595B",
+  seleccion: "#0066CC",
 };
 
 function estilo(key: string, estados: Map<string, EstadoParcela>, seleccionada: string | null): L.PathOptions {
@@ -35,9 +38,9 @@ function estilo(key: string, estados: Map<string, EstadoParcela>, seleccionada: 
     fillOpacity: 0.04,
     fillColor: COLOR.tinta,
   };
-  if (e === "con") Object.assign(base, { fillColor: COLOR.con, fillOpacity: 0.45, color: COLOR.con, opacity: 0.9 });
-  if (e === "sin") Object.assign(base, { fillColor: COLOR.sin, fillOpacity: 0.3, color: COLOR.sin, opacity: 0.9 });
-  if (key === seleccionada) Object.assign(base, { color: COLOR.sello, weight: 3.5, opacity: 1 });
+  if (e === "con") Object.assign(base, { fillColor: COLOR.con, fillOpacity: 0.6, color: COLOR.conBorde, opacity: 0.9 });
+  if (e === "sin") Object.assign(base, { fillColor: COLOR.sin, fillOpacity: 0.45, color: COLOR.sinBorde, opacity: 0.8 });
+  if (key === seleccionada) Object.assign(base, { color: COLOR.seleccion, weight: 3.5, opacity: 1 });
   return base;
 }
 
@@ -127,7 +130,7 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
     // En celular el panel es una hoja inferior de hasta 60vh: encuadrar en la parte visible.
     const chica = window.matchMedia?.("(max-width: 768px)").matches;
     const abajo = chica ? Math.round(window.innerHeight * 0.6) + 24 : 40;
-    const arriba = chica ? 150 : 40;
+    const arriba = chica ? 24 : 40; // con el panel abierto la leyenda se oculta en celular
     map.fitBounds(focus.bounds, { maxZoom: 18, paddingTopLeft: [24, arriba], paddingBottomRight: [24, abajo] });
   }, [focus, map]);
 
