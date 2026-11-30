@@ -6,11 +6,12 @@ import ParcelPanel from "./components/ParcelPanel";
 import PdfViewer from "./components/PdfViewer";
 import Legend from "./components/Legend";
 import SearchBar from "./components/SearchBar";
+import BuscadorDireccion from "./components/BuscadorDireccion";
 import { useManzana } from "./useManzana";
 import { readSeleccion, writeSeleccion } from "./url";
 import { resolverBusqueda, type Bounds } from "./seleccion";
 import { parcelasConPlano } from "../lib/catastro";
-import type { ArchivoPlano, Nomenclatura, ParcelaFeature, Plano } from "../lib/types";
+import type { ArchivoPlano, Direccion, Nomenclatura, ParcelaFeature, Plano } from "../lib/types";
 
 export default function App() {
   // Al abrir un link compartido (?s=&m=&g=), la selección arranca con lo pedido y se resuelve al cargar la manzana.
@@ -21,6 +22,7 @@ export default function App() {
   const [pdf, setPdf] = useState<{ plano: Plano; archivo: ArchivoPlano } | null>(null);
   const [focus, setFocus] = useState<{ bounds: Bounds } | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
+  const [marcador, setMarcador] = useState<Direccion | null>(null);
   const manzana = useManzana(seleccion?.seccion ?? null, seleccion?.manzana ?? null);
 
   // Al terminar de consultar una manzana, pintar todas sus parcelas (se acumula entre manzanas).
@@ -68,6 +70,13 @@ export default function App() {
     setPedido(n);
   }, []);
 
+  // Ir a una dirección: encuadrar la cuadra (zoom ~18) para tocar la parcela ahí.
+  const irADireccion = useCallback((d: Direccion) => {
+    setMarcador(d);
+    setFocus({ bounds: [[d.lat - 0.0004, d.lon - 0.0005], [d.lat + 0.0004, d.lon + 0.0005]] });
+  }, []);
+  const limpiarDireccion = useCallback(() => setMarcador(null), []);
+
   useEffect(() => {
     if (!pedido || manzana.status !== "ok") return;
     const r = resolverBusqueda(pedido, manzana.parcelas);
@@ -95,15 +104,18 @@ export default function App() {
       </header>
       <section className="busqueda" aria-labelledby="busqueda-titulo">
         <div className="busqueda-texto">
-          <h2 className="busqueda-titulo" id="busqueda-titulo">¿Qué parcela buscás?</h2>
+          <h2 className="busqueda-titulo" id="busqueda-titulo">Buscar por parcela</h2>
           <p className="busqueda-ayuda">Ingresá su nomenclatura o tocala en el mapa.</p>
           <p className="busqueda-ayuda-corta">Ingresá Sec / Mz / Gr / Sd o tocá el mapa</p>
         </div>
         <SearchBar onBuscar={buscar} />
       </section>
       <div className="trabajo">
-        <MapView estados={estados} seleccionada={selKey} manzanaExtra={manzanaExtra} focus={focus} onSelect={onSelect} />
-        <Legend />
+        <MapView estados={estados} seleccionada={selKey} manzanaExtra={manzanaExtra} focus={focus} onSelect={onSelect} marcador={marcador} />
+        <div className="mapa-superior">
+          <BuscadorDireccion onElegir={irADireccion} onLimpiar={limpiarDireccion} />
+          <Legend />
+        </div>
         <ParcelPanel parcela={seleccion} manzana={manzana} onVerPdf={(plano, archivo) => setPdf({ plano, archivo })} onClose={cerrar} aviso={aviso} />
       </div>
       {pdf && <PdfViewer plano={pdf.plano} archivo={pdf.archivo} onClose={() => setPdf(null)} />}

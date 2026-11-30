@@ -19,7 +19,7 @@ OWN-WORLD: Azul Rosario #00264D en la franja de búsqueda y botones primarios; a
 
 STORY: El profesional ve dónde buscar (franja azul), tipea Sec/Mz/Gr/Sd o toca el mapa, y el panel le muestra cada plano como un bloque de rosario.gob.ar con su PDF a un toque.
 
-FIRST VIEWPORT: Arriba, cabecera blanca de 56px con el nombre. Debajo, franja azul con "¿Qué parcela buscás?" y los cuatro campos + BUSCAR. El resto: mapa a la izquierda con leyenda blanca arriba a la izquierda; panel de 400px a la derecha al seleccionar. En celular el panel es hoja inferior.
+FIRST VIEWPORT: Arriba, cabecera blanca de 56px con el nombre. Debajo, franja azul con "Buscar por parcela" y los cuatro campos + BUSCAR. El resto: mapa a la izquierda con el buscador de dirección (typeahead) y debajo la leyenda blanca, arriba a la izquierda; panel de 400px a la derecha al seleccionar. En celular el panel es hoja inferior.
 
 FORM: Brief-pinned (design system de Rosario); signature move: el doble filete de rosario.gob.ar (barra gruesa corta sobre línea fina) encabezando cada ficha de plano y la sección "Otros planos". seed:c59f6a13e91e84fe (direction brief-pinned; the roll does not override it)
 

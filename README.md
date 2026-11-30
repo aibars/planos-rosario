@@ -32,6 +32,7 @@ así que hay un proxy chico en `api/` (funciones con firma de Vercel Functions,
 | `GET /api/parcelas?tx=&ty=` | Parcelas de un tile de 500 m (WFS municipal, EPSG:22185 → GeoJSON WGS84) |
 | `GET /api/parcelas?s=&m=` | Parcelas de una manzana |
 | `GET /api/planos?s=&m=` | Planos de mensura de una manzana (normalizados) |
+| `GET /api/direcciones?q=` | Typeahead de direcciones y esquinas: geocodificador + buscador de calles del municipio (`ws.rosario.gob.ar/ubicaciones`) |
 | `GET /api/pdf?path=pl_mens/…pdf[&download=1&nombre=]` | PDF del plano (sólo paths `pl_mens/…`) |
 | `GET /api/health` | Chequea que los servicios del municipio respondan |
 

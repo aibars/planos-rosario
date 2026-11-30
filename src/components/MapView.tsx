@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { CircleMarker, MapContainer, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
-import type { ParcelaFeature } from "../../lib/types";
+import type { Direccion, ParcelaFeature } from "../../lib/types";
 import { tilesForBounds } from "../../lib/geo";
 import { fetchTile } from "../api";
 import Icono from "./Icono";
@@ -18,6 +18,8 @@ export interface MapViewProps {
   manzanaExtra: ParcelaFeature[];
   focus: { bounds: [[number, number], [number, number]] } | null;
   onSelect: (p: ParcelaFeature) => void;
+  /** Dirección buscada: se marca en el mapa, sin tapar los clicks a las parcelas. */
+  marcador?: Direccion | null;
 }
 
 // Paleta de rosario.gob.ar (ver src/styles.css).
@@ -28,6 +30,7 @@ const COLOR = {
   sin: "#B1B4B6",
   sinBorde: "#58595B",
   seleccion: "#0066CC",
+  blanco: "#FFFFFF",
 };
 
 function estilo(key: string, estados: Map<string, EstadoParcela>, seleccionada: string | null): L.PathOptions {
@@ -129,9 +132,13 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
   useEffect(() => {
     if (!focus) return;
     // En celular el panel es una hoja inferior de hasta 60vh: encuadrar en la parte visible.
+    // Arriba, el buscador de dirección (y la leyenda sin panel) ocupan todo el ancho en celular.
     const chica = window.matchMedia?.("(max-width: 768px)").matches;
-    const abajo = chica ? Math.round(window.innerHeight * 0.6) + 24 : 40;
-    const arriba = chica ? 24 : 40; // con el panel abierto la leyenda se oculta en celular
+    const contenedor = map.getContainer();
+    const conPanel = !!contenedor.closest(".app-con-panel");
+    const superior = contenedor.closest(".trabajo")?.querySelector(".mapa-superior")?.getBoundingClientRect().height ?? 0;
+    const abajo = chica && conPanel ? Math.round(window.innerHeight * 0.6) + 24 : 40;
+    const arriba = chica ? Math.round(superior) + 24 : 40;
     map.fitBounds(focus.bounds, { maxZoom: 18, paddingTopLeft: [24, arriba], paddingBottomRight: [24, abajo] });
   }, [focus, map]);
 
@@ -158,6 +165,19 @@ export default function MapView(props: MapViewProps) {
           maxZoom={19}
         />
         <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} onProblema={setProblema} />
+        {props.marcador && (
+          <CircleMarker
+            key={`${props.marcador.lat},${props.marcador.lon}`}
+            center={[props.marcador.lat, props.marcador.lon]}
+            radius={7}
+            interactive={false}
+            pathOptions={{ color: COLOR.blanco, weight: 3, fillColor: COLOR.seleccion, fillOpacity: 1 }}
+          >
+            <Tooltip permanent direction="top" offset={[0, -10]} className="mapa-marcador">
+              {props.marcador.nombre}
+            </Tooltip>
+          </CircleMarker>
+        )}
       </MapContainer>
       {zoom < MIN_ZOOM_PARCELAS && (
         <p className="mapa-aviso" role="status">

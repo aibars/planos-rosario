@@ -1,4 +1,4 @@
-import type { ParcelaFeature, Plano } from "../lib/types";
+import type { ParcelaFeature, Plano, ResultadoDirecciones } from "../lib/types";
 
 export class ApiError extends Error {
   status: number;
@@ -33,6 +33,7 @@ const tiles = new Map<string, Promise<ParcelaFeature[]>>();
 
 export function _resetApiCache(): void {
   tiles.clear();
+  direcciones.clear();
 }
 
 type FC = { features: ParcelaFeature[] };
@@ -55,6 +56,20 @@ export async function fetchManzana(s: string, m: string): Promise<ParcelaFeature
 
 export function fetchPlanos(s: string, m: string): Promise<Plano[]> {
   return getJson<Plano[]>(`/api/planos?${new URLSearchParams({ s, m })}`);
+}
+
+const direcciones = new Map<string, Promise<ResultadoDirecciones>>();
+
+/** Cachea por texto normalizado: el typeahead repite consultas al borrar y volver a escribir. */
+export function fetchDirecciones(q: string): Promise<ResultadoDirecciones> {
+  const k = q.replace(/\s+/g, " ").trim().toLowerCase();
+  let p = direcciones.get(k);
+  if (!p) {
+    p = getJson<ResultadoDirecciones>(`/api/direcciones?${new URLSearchParams({ q: k })}`);
+    p.catch(() => direcciones.delete(k));
+    direcciones.set(k, p);
+  }
+  return p;
 }
 
 export function pdfUrl(path: string, opts: { download?: boolean; nombre?: string } = {}): string {

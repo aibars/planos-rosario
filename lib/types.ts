@@ -37,3 +37,22 @@ export interface ParcelaFeature {
   properties: Nomenclatura & { key: string };
   geometry: ParcelaGeometry;
 }
+
+/** Dirección geocodificada por el municipio, en WGS84. */
+export interface Direccion {
+  nombre: string;
+  lat: number;
+  lon: number;
+}
+
+/** Calle que coincide con lo escrito pero sin altura: sirve para autocompletar el nombre. */
+export interface Calle {
+  nombre: string;
+  /** Nombre para seguir escribiendo (sin el "(ex …)"), p.ej. "Pellegrini Carlos". */
+  texto: string;
+}
+
+export interface ResultadoDirecciones {
+  direcciones: Direccion[];
+  calles: Calle[];
+}

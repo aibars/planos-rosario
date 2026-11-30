@@ -107,9 +107,47 @@ h1, h2, h3, p { margin: 0; }
 }
 .mapa-aviso .icono { color: var(--azul); }
 
+/* ---------- buscador de dirección + leyenda, arriba a la izquierda del mapa ---------- */
+.mapa-superior {
+  position: absolute; top: 16px; left: 16px; z-index: 650;
+  display: grid; gap: 10px; justify-items: start; width: 340px;
+  pointer-events: none; /* solo sus hijos capturan clicks: el resto pasa al mapa */
+}
+.mapa-superior > * { pointer-events: auto; }
+
+.direccion { width: 100%; box-shadow: var(--sombra); background: var(--blanco); }
+.direccion-barra { display: flex; align-items: center; height: 44px; }
+.direccion-input {
+  flex: 1; min-width: 0; height: 100%; padding: 0 4px 0 14px;
+  font: inherit; font-size: 15px; color: var(--negro);
+  background: transparent; border: 0; border-radius: 0;
+}
+.direccion-input::placeholder { color: var(--texto-suave); }
+.direccion-input:focus-visible { outline: 3px solid var(--menta); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--negro); }
+.direccion-limpiar { width: 36px; height: 36px; color: var(--texto-suave); }
+.direccion-buscar {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  color: var(--blanco); background: var(--accion); border: 0; border-radius: 0; cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.direccion-buscar:hover { background: var(--accion-hover); }
+.direccion-buscar:disabled { cursor: progress; }
+.direccion-buscar:focus-visible { outline: 3px solid transparent; background: var(--menta); color: var(--negro); box-shadow: inset 0 -3px var(--negro); }
+.direccion-estado { padding: 8px 14px 10px; border-top: 1px solid var(--linea); font-size: 13px; color: var(--texto); }
+.direccion-opciones { list-style: none; margin: 0; padding: 4px 0; border-top: 1px solid var(--linea); max-height: 300px; overflow-y: auto; }
+.direccion-opcion { padding: 8px 14px; font-size: 14px; line-height: 1.35; color: var(--negro); cursor: pointer; }
+.direccion-opcion-calle { display: flex; flex-direction: column; }
+.direccion-opcion-nota { font-size: 12px; color: var(--texto-suave); }
+.direccion-opcion[aria-selected="true"] { background: var(--celeste); box-shadow: inset 3px 0 var(--accion); }
+[hidden] { display: none !important; }
+
+.mapa-leaflet .mapa-marcador {
+  padding: 4px 8px; font-family: var(--open); font-size: 13px; font-weight: 600; color: var(--azul);
+  border: 0; border-radius: 0; box-shadow: var(--sombra);
+}
+
 /* ---------- leyenda ---------- */
 .leyenda {
-  position: absolute; top: 16px; left: 16px; z-index: 600;
   list-style: none; margin: 0; padding: 12px 14px;
   display: grid; gap: 6px; font-size: 13px; color: var(--texto);
   background: var(--blanco); box-shadow: var(--sombra);
@@ -240,7 +278,9 @@ h1, h2, h3, p { margin: 0; }
   .buscador-campo { flex: 1; min-width: 0; }
   .buscador-campo input { width: 100%; height: 40px; font-size: 16px; }
   .buscador .boton { min-height: 40px; padding: 8px 14px; }
-  .leyenda { top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; font-size: 12px; }
+  .mapa-superior { top: 10px; left: 10px; right: 10px; width: auto; gap: 8px; justify-items: stretch; }
+  .direccion-input { font-size: 16px; } /* evita el zoom automático de iOS */
+  .leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; font-size: 12px; }
   .panel {
     position: absolute; left: 0; right: 0; bottom: 0; width: auto; max-height: 60vh;
     border-left: 0; border-radius: 10px 10px 0 0; overflow: hidden;
