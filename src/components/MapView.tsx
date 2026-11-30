@@ -122,7 +122,11 @@ function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom
 
   useEffect(() => {
     if (!focus) return;
-    map.fitBounds(focus.bounds, { maxZoom: 18, padding: [40, 40] });
+    // En celular el panel es una hoja inferior de hasta 60vh: encuadrar en la parte visible.
+    const chica = window.matchMedia?.("(max-width: 768px)").matches;
+    const abajo = chica ? Math.round(window.innerHeight * 0.6) + 24 : 40;
+    const arriba = chica ? 150 : 40;
+    map.fitBounds(focus.bounds, { maxZoom: 18, paddingTopLeft: [24, arriba], paddingBottomRight: [24, abajo] });
   }, [focus, map]);
 
   // El panel lateral cambia el ancho del contenedor: Leaflet tiene que recalcular su tamaño.
