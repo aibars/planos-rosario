@@ -9,7 +9,7 @@ related_targets: ["index.html","src/styles.css"]
 
 Scope: la app completa (index.html → src/App.tsx): mapa, buscador, panel de planos, visor PDF. Mode: Operate.
 Audiencia: profesionales (agrimensores, arquitectos, escribanos, gestores). Tarea: llegar a una parcela y a su plano en segundos.
-Constraint: estilo de rosario.gob.ar, sin escudo ni marca municipal, con aclaración "no oficial" visible.
+Constraint: estilo de rosario.gob.ar, sin escudo ni marca municipal; autoría y fuente en la atribución del mapa.
 
 ## Direction contract
 
@@ -19,7 +19,7 @@ OWN-WORLD: Azul Rosario #00264D en la franja de búsqueda y botones primarios; a
 
 STORY: El profesional ve dónde buscar (franja azul), tipea Sec/Mz/Gr/Sd o toca el mapa, y el panel le muestra cada plano como un bloque de rosario.gob.ar con su PDF a un toque.
 
-FIRST VIEWPORT: Arriba, cabecera blanca de 56px con el nombre y "Herramienta no oficial". Debajo, franja azul con "¿Qué parcela buscás?" y los cuatro campos + BUSCAR. El resto: mapa a la izquierda con leyenda blanca arriba a la izquierda; panel de 400px a la derecha al seleccionar. En celular el panel es hoja inferior.
+FIRST VIEWPORT: Arriba, cabecera blanca de 56px con el nombre. Debajo, franja azul con "¿Qué parcela buscás?" y los cuatro campos + BUSCAR. El resto: mapa a la izquierda con leyenda blanca arriba a la izquierda; panel de 400px a la derecha al seleccionar. En celular el panel es hoja inferior.
 
 FORM: Brief-pinned (design system de Rosario); signature move: el doble filete de rosario.gob.ar (barra gruesa corta sobre línea fina) encabezando cada ficha de plano y la sección "Otros planos". seed:c59f6a13e91e84fe (direction brief-pinned; the roll does not override it)
 

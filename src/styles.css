@@ -2,7 +2,7 @@
  * Lenguaje visual de rosario.gob.ar (base GOV.UK de la Municipalidad):
  * azul #00264D, azul acción #0066cc, menta #7cd6b5 para foco, grises GOV.UK,
  * Raleway para títulos y botones, Open Sans para texto y datos.
- * Herramienta no oficial: sin escudo ni marca municipal.
+ * Sin escudo ni marca municipal.
  */
 
 :root {
@@ -63,9 +63,6 @@ h1, h2, h3, p { margin: 0; }
   font-family: var(--raleway); font-size: 22px; font-weight: 800; line-height: 1.1;
   color: var(--azul); letter-spacing: -0.01em;
 }
-.cabecera-aviso { font-size: 13px; color: var(--texto-suave); text-align: right; }
-.cabecera-aviso strong { font-weight: 700; color: var(--negro); }
-.cabecera-corto { display: none; }
 
 /* ---------- franja azul de búsqueda ---------- */
 .busqueda {
@@ -102,10 +99,13 @@ h1, h2, h3, p { margin: 0; }
 .mapa-leaflet .leaflet-control-attribution a { color: var(--accion); }
 .mapa-aviso {
   position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%);
-  z-index: 500; padding: 8px 16px; border-radius: var(--radio);
-  background: var(--azul); color: var(--blanco); font-size: 14px; font-weight: 600;
+  z-index: 500; margin: 0; padding: 8px 14px;
+  display: flex; align-items: center; gap: 8px;
+  /* Anotación del mapa, de la familia de la leyenda: no debe leerse como botón. */
+  background: var(--blanco); color: var(--texto); font-size: 13px; line-height: 1.4;
   box-shadow: var(--sombra); pointer-events: none; white-space: nowrap;
 }
+.mapa-aviso .icono { color: var(--azul); }
 
 /* ---------- leyenda ---------- */
 .leyenda {
@@ -231,14 +231,6 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 768px) {
   .cabecera { min-height: 48px; padding: 6px 16px; }
   .cabecera-nombre { font-size: 18px; white-space: nowrap; }
-  .cabecera-fuente, .cabecera-largo { display: none; }
-  .cabecera-corto {
-    display: inline-block; padding: 3px 7px; white-space: nowrap;
-    font-family: var(--raleway); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--blanco); background: var(--azul);
-  }
-  .cabecera-aviso .cabecera-corto { color: var(--blanco); }
-  .cabecera-aviso { font-size: 12px; }
   .busqueda { padding: 10px 16px 12px; }
   .busqueda { row-gap: 6px; }
   .busqueda-titulo, .busqueda-ayuda { display: none; }
@@ -258,6 +250,7 @@ h1, h2, h3, p { margin: 0; }
   .panel-cabecera { padding: 14px 10px 12px 16px; }
   .panel-titulo { font-size: 20px; }
   .panel-cuerpo { padding: 4px 16px 24px; }
+  .mapa-aviso { bottom: 44px; } /* la atribución ocupa dos líneas en celular */
   .app-con-panel .mapa-aviso { bottom: calc(60vh + 12px); }
   .app-con-panel .leyenda { display: none; } /* con la hoja abierta, el mapa visible es poco: priorizar la parcela */
   .visor-fondo { padding: 0; }

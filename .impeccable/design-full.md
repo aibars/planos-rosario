@@ -138,10 +138,10 @@ La herramienta se ve como un trámite más de rosario.gob.ar, la base GOV.UK que
 
 La densidad es de oficina: datos en 14px en grilla de dos columnas, fichas apiladas en un panel acoplado de 400px, todo plano y con filetes en vez de tarjetas. El color se usa como señal (azul para institución y acción, menta para "tiene plano" y para el foco), nunca como decoración.
 
-Es una herramienta **no oficial**: toma colores, tipografías y componentes del sitio municipal, pero nunca el escudo, la marca ni el wordmark rosario.gob.ar, y siempre muestra la aclaración "Herramienta no oficial" en la cabecera.
+Es una herramienta **no oficial**: toma colores, tipografías y componentes del sitio municipal, pero nunca el escudo, la marca ni el wordmark rosario.gob.ar. La autoría ("Desarrollado por Agustín Ibars") y la fuente municipal van en la atribución del mapa.
 
 **Key Characteristics:**
-- Cabecera blanca con borde inferior azul de 2px y aclaración de herramienta no oficial a la derecha.
+- Cabecera blanca con borde inferior azul de 2px y sólo el nombre de la herramienta.
 - Franja azul Rosario de ancho completo con la búsqueda por Sec / Mz / Gr / Sd.
 - Doble filete (barra negra gruesa y corta sobre línea fina) encabezando cada ficha de plano y la sección "Otros planos".
 - Mapa base en escala de grises; color reservado a las parcelas y la selección.
@@ -152,7 +152,7 @@ Es una herramienta **no oficial**: toma colores, tipografías y componentes del 
 Paleta institucional de dos azules sobre grises GOV.UK, con la menta como única nota cálida de estado y foco.
 
 ### Primary
-- **Azul Rosario** (`--azul`): franja de búsqueda, filete de la cabecera, nombre de la herramienta, títulos de panel y ficha, botón primario ("Ver plano"), etiquetas de tipo, aviso flotante sobre el mapa. Es la voz institucional. Hover del botón primario en **Azul Rosario profundo** (`--azul-hover`).
+- **Azul Rosario** (`--azul`): franja de búsqueda, filete de la cabecera, nombre de la herramienta, títulos de panel y ficha, botón primario ("Ver plano"), etiquetas de tipo. Es la voz institucional. Hover del botón primario en **Azul Rosario profundo** (`--azul-hover`).
 - **Azul acción** (`--accion`): el botón que dispara la búsqueda ("Buscar"), la parcela seleccionada en el mapa (trazo de 3.5px), el chevron de "Otros planos" y los links de atribución. Hover en **Azul acción oscuro** (`--accion-hover`).
 
 ### Secondary
@@ -197,7 +197,7 @@ Paleta institucional de dos azules sobre grises GOV.UK, con la menta como única
 ### Named Rules
 **La Regla de la Cifra Tabular.** Todo el sistema hereda `lining-nums tabular-nums`: números de plano, fechas y nomenclaturas se alinean en columna.
 
-**La Regla de la Mayúscula Funcional.** La mayúscula espaciada es para botones, rótulos de campo y etiquetas de dato (tipo de plano, "No oficial"). Nunca para un texto decorativo sobre un título.
+**La Regla de la Mayúscula Funcional.** La mayúscula espaciada es para botones, rótulos de campo y etiquetas de dato (tipo de plano). Nunca para un texto decorativo sobre un título.
 
 ## Layout
 
@@ -205,7 +205,7 @@ Grilla de tres filas a pantalla completa: cabecera (mín. 56px, padding 8px 24px
 
 Ritmo de espaciado en pasos de 4: 4, 8, 12, 16, 24, 32px. Padding horizontal de página y panel: 24px (16px en celular). Las fichas se separan con 32px; la grilla de datos tiene columna de rótulos de 7.5rem y gap 4px 12px.
 
-**Celular (≤ 768px):** cabecera de 48px con la aclaración reducida a la etiqueta "No oficial"; la franja oculta título y ayuda larga y muestra una línea corta; los cuatro campos se reparten el ancho. La leyenda se vuelve una fila sobre el mapa y se oculta con el panel abierto. El panel pasa a hoja inferior de hasta 60vh con esquinas superiores de 10px, y el visor PDF ocupa toda la pantalla.
+**Celular (≤ 768px):** cabecera de 48px con el nombre; la franja oculta título y ayuda larga y muestra una línea corta; los cuatro campos se reparten el ancho. La leyenda se vuelve una fila sobre el mapa y se oculta con el panel abierto. El panel pasa a hoja inferior de hasta 60vh con esquinas superiores de 10px, y el visor PDF ocupa toda la pantalla.
 
 ## Elevation & Depth
 
@@ -222,7 +222,7 @@ Sistema plano con filetes; la sombra sólo marca lo que flota sobre el mapa o so
 
 ## Shapes
 
-Formas rectas de oficina pública. El único radio es `--radio` (5px), reservado a botones, botones de ícono y el aviso flotante; la hoja inferior de celular usa 10px arriba. Campos, etiquetas, leyenda, panel, fichas y visor son de esquina recta. Los íconos son de trazo (2.25px, extremos redondeados, 20px), del mismo grosor que los chevrones de rosario.gob.ar.
+Formas rectas de oficina pública. El único radio es `--radio` (5px), reservado a botones y botones de ícono; la hoja inferior de celular usa 10px arriba. Campos, etiquetas, leyenda, aviso flotante sobre el mapa (blanco, como la leyenda, con ícono de lupa en azul: es una anotación, no un botón), panel, fichas y visor son de esquina recta. Los íconos son de trazo (2.25px, extremos redondeados, 20px), del mismo grosor que los chevrones de rosario.gob.ar.
 
 ## Components
 
@@ -237,7 +237,7 @@ Firmes e institucionales: Raleway mayúscula, alto mínimo de 40px.
 - **Transición:** color y fondo en 150ms ease-out; desactivada con reduced-motion.
 
 ### Chips
-- **Etiqueta de tipo:** bloque recto azul Rosario con texto blanco en Raleway 600 12px mayúscula, padding 4px 8px ("MENSURA"). La misma forma lleva la aclaración "No oficial" en celular.
+- **Etiqueta de tipo:** bloque recto azul Rosario con texto blanco en Raleway 600 12px mayúscula, padding 4px 8px ("MENSURA").
 
 ### Cards / Containers
 - **Ficha de plano:** no es tarjeta. Sin fondo, sin borde lateral, sin sombra: la encabeza el doble filete y se separa de la siguiente por 32px.
@@ -251,7 +251,7 @@ Firmes e institucionales: Raleway mayúscula, alto mínimo de 40px.
 - **Error:** mensaje en Open Sans 600 14px en `--error-sobre-azul`, debajo de los campos.
 
 ### Navigation
-- **Cabecera:** nombre de la herramienta en Raleway 800 azul a la izquierda; a la derecha "Herramienta no oficial" en negro 700 seguido de la fuente en gris pizarra 13px. Sin escudo, sin logo, sin menú.
+- **Cabecera:** nombre de la herramienta en Raleway 800 azul a la izquierda, solo. Sin escudo, sin logo, sin menú.
 
 ### Doble filete (componente firma)
 Línea de 1px negra a todo el ancho con una barra de 4px negra que cubre el 42% izquierdo, montada 3px por encima. Encabeza cada ficha de plano y el desplegable "Otros planos de esta manzana", cuyo chevron azul acción rota 180° al abrir (200ms) y cuyo texto se subraya en hover.
@@ -259,7 +259,7 @@ Línea de 1px negra a todo el ancho con una barra de 4px negra que cubre el 42% 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** mostrar siempre "Herramienta no oficial" en la cabecera (o la etiqueta "No oficial" en celular).
+- **Do** acreditar la autoría y la fuente en la atribución del mapa ("Parcelas y planos: Municipalidad de Rosario · Desarrollado por Agustín Ibars"); la cabecera lleva sólo el nombre.
 - **Do** encabezar cada bloque de contenido del panel con el doble filete negro (barra de 4px al 42% sobre línea de 1px).
 - **Do** usar el foco menta de rosario.gob.ar: outline de 3px en campos, fondo menta con subrayado negro de 3px en botones.
 - **Do** reservar el azul acción para el disparador de búsqueda y la parcela seleccionada.
@@ -269,6 +269,6 @@ Línea de 1px negra a todo el ancho con una barra de 4px negra que cubre el 42% 
 ### Don't:
 - **Don't** usar el escudo, la marca ni el wordmark rosario.gob.ar, ni nada que haga pasar la herramienta por oficial.
 - **Don't** convertir el panel de resultados en una tarjeta flotante sobre el mapa: en escritorio se acopla a la derecha con 400px y borde izquierdo.
-- **Don't** redondear campos, etiquetas ni contenedores: el radio de 5px es sólo de botones y aviso flotante.
+- **Don't** redondear campos, etiquetas ni contenedores: el radio de 5px es sólo de botones.
 - **Don't** usar `--error` sobre la franja azul ni la menta profunda como color de texto.
 - **Don't** poner textos en mayúscula espaciada sobre los títulos como decoración.

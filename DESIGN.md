@@ -145,11 +145,11 @@ Elevation:
 Don't:
 - Don't usar el escudo, la marca ni el wordmark rosario.gob.ar, ni nada que haga pasar la herramienta por oficial.
 - Don't convertir el panel de resultados en una tarjeta flotante sobre el mapa: en escritorio se acopla a la derecha con 400px y borde izquierdo.
-- Don't redondear campos, etiquetas ni contenedores: el radio de 5px es sólo de botones y aviso flotante.
+- Don't redondear campos, etiquetas ni contenedores: el radio de 5px es sólo de botones.
 - Don't usar `--error` sobre la franja azul ni la menta profunda como color de texto.
 - Don't poner textos en mayúscula espaciada sobre los títulos como decoración.
 Do:
-- Do mostrar siempre "Herramienta no oficial" en la cabecera (o la etiqueta "No oficial" en celular).
+- Do acreditar la autoría y la fuente en la atribución del mapa ("Parcelas y planos: Municipalidad de Rosario · Desarrollado por Agustín Ibars"); la cabecera lleva sólo el nombre.
 - Do encabezar cada bloque de contenido del panel con el doble filete negro (barra de 4px al 42% sobre línea de 1px).
 - Do usar el foco menta de rosario.gob.ar: outline de 3px en campos, fondo menta con subrayado negro de 3px en botones.
 - Do reservar el azul acción para el disparador de búsqueda y la parcela seleccionada.

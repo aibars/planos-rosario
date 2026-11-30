@@ -4,6 +4,7 @@ import L from "leaflet";
 import type { ParcelaFeature } from "../../lib/types";
 import { tilesForBounds } from "../../lib/geo";
 import { fetchTile } from "../api";
+import Icono from "./Icono";
 
 export const CENTRO_ROSARIO: [number, number] = [-32.9468, -60.6393];
 export const ZOOM_INICIAL = 14;
@@ -153,14 +154,22 @@ export default function MapView(props: MapViewProps) {
       <MapContainer center={CENTRO_ROSARIO} zoom={ZOOM_INICIAL} maxZoom={19} zoomControl={false} className="mapa-leaflet">
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Parcelas y planos: Municipalidad de Rosario'
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Parcelas y planos: Municipalidad de Rosario · Desarrollado por <a href="https://api.whatsapp.com/send?phone=5493434667917" target="_blank" rel="noopener noreferrer">Agustín Ibars</a>'
           maxZoom={19}
         />
         <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} onProblema={setProblema} />
       </MapContainer>
-      {zoom < MIN_ZOOM_PARCELAS && <p className="mapa-aviso">Acercate para ver las parcelas</p>}
+      {zoom < MIN_ZOOM_PARCELAS && (
+        <p className="mapa-aviso" role="status">
+          <Icono nombre="acercar" tamano={18} />
+          Acercate para ver las parcelas
+        </p>
+      )}
       {zoom >= MIN_ZOOM_PARCELAS && problema === "lejos" && (
-        <p className="mapa-aviso" role="status">Acercate un poco más para ver las parcelas</p>
+        <p className="mapa-aviso" role="status">
+          <Icono nombre="acercar" tamano={18} />
+          Acercate un poco más para ver las parcelas
+        </p>
       )}
       {zoom >= MIN_ZOOM_PARCELAS && problema === "error" && cargando === 0 && (
         <p className="mapa-aviso" role="status">No se pudieron cargar algunas parcelas. Mové el mapa para reintentar.</p>

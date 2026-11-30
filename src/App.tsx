@@ -92,11 +92,6 @@ export default function App() {
         <h1 className="cabecera-nombre">
           Planos de mensura · Rosario
         </h1>
-        <p className="cabecera-aviso">
-          <strong className="cabecera-largo">Herramienta no oficial</strong>
-          <strong className="cabecera-corto">No oficial</strong>
-          <span className="cabecera-fuente"> · usa datos públicos del infomapa municipal</span>
-        </p>
       </header>
       <section className="busqueda" aria-labelledby="busqueda-titulo">
         <div className="busqueda-texto">
