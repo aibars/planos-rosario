@@ -1,0 +1,148 @@
+import { useEffect, useRef, useState } from "react";
+import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import L from "leaflet";
+import type { ParcelaFeature } from "../../lib/types";
+import { tilesForBounds } from "../../lib/geo";
+import { fetchTile } from "../api";
+
+export const CENTRO_ROSARIO: [number, number] = [-32.9468, -60.6393];
+export const ZOOM_INICIAL = 14;
+export const MIN_ZOOM_PARCELAS = 17;
+
+export type EstadoParcela = "con" | "sin";
+
+export interface MapViewProps {
+  estados: Map<string, EstadoParcela>;
+  seleccionada: string | null;
+  manzanaExtra: ParcelaFeature[];
+  focus: { bounds: [[number, number], [number, number]] } | null;
+  onSelect: (p: ParcelaFeature) => void;
+}
+
+const COLOR = {
+  tinta: "#1F2A44",
+  con: "#2F7D5B",
+  sin: "#8A8F98",
+  sello: "#B3261E",
+};
+
+function estilo(key: string, estados: Map<string, EstadoParcela>, seleccionada: string | null): L.PathOptions {
+  const e = estados.get(key);
+  const base: L.PathOptions = {
+    color: COLOR.tinta,
+    weight: 0.8,
+    opacity: 0.55,
+    fillOpacity: 0.04,
+    fillColor: COLOR.tinta,
+  };
+  if (e === "con") Object.assign(base, { fillColor: COLOR.con, fillOpacity: 0.45, color: COLOR.con, opacity: 0.9 });
+  if (e === "sin") Object.assign(base, { fillColor: COLOR.sin, fillOpacity: 0.3, color: COLOR.sin, opacity: 0.9 });
+  if (key === seleccionada) Object.assign(base, { color: COLOR.sello, weight: 3.5, opacity: 1 });
+  return base;
+}
+
+function Parcelas({ estados, seleccionada, manzanaExtra, focus, onSelect, onZoom, onCargando }: MapViewProps & {
+  onZoom: (z: number) => void;
+  onCargando: (n: number) => void;
+}) {
+  const map = useMap();
+  const capa = useRef<L.GeoJSON | null>(null);
+  const capasPorKey = useRef(new Map<string, L.Path>());
+  const props = useRef({ estados, seleccionada, onSelect });
+  props.current = { estados, seleccionada, onSelect };
+
+  // Capa única, imperativa: puede tener miles de polígonos.
+  useEffect(() => {
+    const renderer = L.canvas({ padding: 0.5 });
+    const g = L.geoJSON(undefined, {
+      renderer,
+      style: (f) => {
+        const k = (f as unknown as ParcelaFeature).properties.key;
+        return estilo(k, props.current.estados, props.current.seleccionada);
+      },
+      onEachFeature: (f, layer) => {
+        const pf = f as unknown as ParcelaFeature;
+        capasPorKey.current.set(pf.properties.key, layer as L.Path);
+        layer.on("click", (ev) => {
+          L.DomEvent.stopPropagation(ev);
+          props.current.onSelect(pf);
+        });
+      },
+    } as L.GeoJSONOptions);
+    capa.current = g;
+    return () => {
+      g.remove();
+      capasPorKey.current.clear();
+    };
+  }, []);
+
+  const agregar = (feats: ParcelaFeature[]) => {
+    const g = capa.current;
+    if (!g) return;
+    const nuevas = feats.filter((f) => !capasPorKey.current.has(f.properties.key));
+    if (nuevas.length) g.addData({ type: "FeatureCollection", features: nuevas } as never);
+  };
+
+  const cargarVisibles = () => {
+    const z = map.getZoom();
+    onZoom(z);
+    const g = capa.current;
+    if (!g) return;
+    if (z < MIN_ZOOM_PARCELAS) {
+      g.remove();
+      return;
+    }
+    if (!map.hasLayer(g)) g.addTo(map);
+    const b = map.getBounds();
+    const tiles = tilesForBounds({ west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() });
+    let pendientes = tiles.length;
+    onCargando(pendientes);
+    for (const { tx, ty } of tiles) {
+      fetchTile(tx, ty)
+        .then(agregar)
+        .catch(() => {
+          /* un tile que falla no bloquea el resto; se reintenta al mover el mapa */
+        })
+        .finally(() => onCargando(--pendientes));
+    }
+  };
+
+  useMapEvents({ moveend: cargarVisibles, zoomend: cargarVisibles });
+  useEffect(() => {
+    cargarVisibles();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => agregar(manzanaExtra), [manzanaExtra]);
+
+  useEffect(() => {
+    for (const [k, layer] of capasPorKey.current) layer.setStyle(estilo(k, estados, seleccionada));
+    if (seleccionada) capasPorKey.current.get(seleccionada)?.bringToFront();
+  }, [estados, seleccionada]);
+
+  useEffect(() => {
+    if (!focus) return;
+    map.fitBounds(focus.bounds, { maxZoom: 18, padding: [40, 40] });
+  }, [focus, map]);
+
+  return null;
+}
+
+export default function MapView(props: MapViewProps) {
+  const [zoom, setZoom] = useState(ZOOM_INICIAL);
+  const [cargando, setCargando] = useState(0);
+  return (
+    <div className="mapa">
+      <MapContainer center={CENTRO_ROSARIO} zoom={ZOOM_INICIAL} maxZoom={19} zoomControl={false} className="mapa-leaflet">
+        <TileLayer
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Parcelas y planos: Municipalidad de Rosario'
+          maxZoom={19}
+        />
+        <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} />
+      </MapContainer>
+      {zoom < MIN_ZOOM_PARCELAS && <p className="mapa-aviso">Acercate para ver las parcelas</p>}
+      {zoom >= MIN_ZOOM_PARCELAS && cargando > 0 && <p className="mapa-aviso">Cargando parcelas…</p>}
+    </div>
+  );
+}

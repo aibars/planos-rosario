@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap");
+
+:root {
+  --tinta: #1f2a44;
+  --tinta-suave: #4a5470;
+  --papel: #f6f7f4;
+  --papel-2: #e9ece6;
+  --linea: #c9cec4;
+  --con: #2f7d5b;
+  --sin: #8a8f98;
+  --sello: #b3261e;
+  --panel-w: 380px;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--tinta);
+  background: var(--papel);
+  font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+:focus-visible { outline: 2px solid var(--sello); outline-offset: 2px; }
+
+.app { position: relative; height: 100%; display: flex; }
+.mapa { position: relative; flex: 1; min-width: 0; }
+.mapa-leaflet { position: absolute; inset: 0; background: var(--papel-2); }
+
+.mapa-aviso {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  z-index: 500; margin: 0; padding: 6px 12px;
+  background: var(--tinta); color: var(--papel); border-radius: 4px; font-size: 14px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Mapa base de OSM atenuado: el protagonismo es de las parcelas. */
+.mapa-leaflet .leaflet-tile-pane { filter: grayscale(1) contrast(0.85) brightness(1.12); opacity: 0.6; }
