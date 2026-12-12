@@ -62,7 +62,7 @@ export default function PdfViewer({ plano, archivo, onClose }: Props) {
 
   const titulo = `Plano Nº ${plano.numero}`;
   const varios = plano.archivos.length > 1;
-  const hoja = varios ? ` · hoja ${plano.archivos.indexOf(archivo) + 1} de ${plano.archivos.length}` : "";
+  const hoja = varios ? ` - hoja ${plano.archivos.indexOf(archivo) + 1} de ${plano.archivos.length}` : "";
 
   return (
     <div className="visor-fondo" onClick={onClose}>

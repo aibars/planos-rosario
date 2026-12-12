@@ -222,7 +222,7 @@ export default function BuscadorDireccion({ onElegir, onLimpiar }: Props) {
               ) : (
                 <>
                   <span>{o.c.nombre}</span>
-                  <span className="direccion-opcion-nota">{primeraCalle(texto) ? "Calle · esquina" : "Calle · agregá la altura"}</span>
+                  <span className="direccion-opcion-nota">{primeraCalle(texto) ? "Calle - esquina" : "Calle - agregá la altura"}</span>
                 </>
               )}
             </li>

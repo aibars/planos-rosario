@@ -50,5 +50,5 @@ export function formatNomenclatura(n: Partial<Nomenclatura>): string {
   if (n.grafico) partes.push(`Gr ${n.grafico}`);
   if (n.subdivision) partes.push(`Sd ${n.subdivision}`);
   if (n.subparcela) partes.push(`Sp ${n.subparcela}`);
-  return partes.join(" · ");
+  return partes.join(" - ");
 }

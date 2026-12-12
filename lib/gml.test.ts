@@ -20,7 +20,7 @@ const R2 = "5438496.0,6355590.0 5438497.0,6355591.0 5438497.0,6355590.0 5438496.
 describe("parseParcelasGml", () => {
   const feats = parseParcelasGml(fixture);
 
-  it("lee todas las parcelas reales de Sec 1 · Mz 2 salvo las de gráfico 0", () => {
+  it("lee todas las parcelas reales de Sec 1 - Mz 2 salvo las de gráfico 0", () => {
     expect(feats.length).toBeGreaterThan(30);
     for (const f of feats) {
       expect(f.properties.seccion).toBe("1");

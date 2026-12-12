@@ -1,5 +1,5 @@
 ---
-name: Planos de mensura · Rosario
+name: Planos de mensura - Rosario
 description: Herramienta no oficial para llegar del mapa o la nomenclatura catastral al plano de mensura, en el lenguaje visual de rosario.gob.ar.
 colors:
   azul: "#00264d"
@@ -128,10 +128,10 @@ components:
     padding: "16px 24px 18px"
 ---
 
-# Design System: Planos de mensura · Rosario
+# Design System: Planos de mensura - Rosario
 
 <!-- impeccable:design-map -->
-Name: Planos de mensura · Rosario
+Name: Planos de mensura - Rosario
 Colors: primary: azul #00264d; secondary: menta #7cd6b5; tertiary: celeste #dbeeff; neutral: negro #0b0c0c; error: error #d4351c; primary: azul-hover #00387a; primary: accion #0066cc (+8 more in the sidecar)
 Fonts: Raleway (display, headline, title, button, label); Open Sans (body, data)
 Spacing: xs 4px, sm 8px, md 12px, lg 16px, xl 24px, xxl 32px
@@ -149,7 +149,7 @@ Don't:
 - Don't usar `--error` sobre la franja azul ni la menta profunda como color de texto.
 - Don't poner textos en mayúscula espaciada sobre los títulos como decoración.
 Do:
-- Do acreditar la autoría y la fuente en la atribución del mapa ("Parcelas y planos: Municipalidad de Rosario · Desarrollado por Agustín Ibars"); la cabecera lleva sólo el nombre.
+- Do acreditar la autoría y la fuente en la atribución del mapa ("Parcelas y planos: Municipalidad de Rosario - Desarrollado por Agustín Ibars"); la cabecera lleva sólo el nombre.
 - Do encabezar cada bloque de contenido del panel con el doble filete negro (barra de 4px al 42% sobre línea de 1px).
 - Do usar el foco menta de rosario.gob.ar: outline de 3px en campos, fondo menta con subrayado negro de 3px en botones.
 - Do reservar el azul acción para el disparador de búsqueda y la parcela seleccionada.

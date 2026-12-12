@@ -13,7 +13,7 @@ describe("PlanoCard", () => {
     expect(screen.getByText("MENSURA Y SUBDIVISION")).toBeInTheDocument();
     expect(screen.getByText("20/11/1953")).toBeInTheDocument();
     expect(screen.getByText("DRAB FRANCISCO")).toBeInTheDocument();
-    expect(screen.getByText("Sec 1 · Mz 2 · Gr 30")).toBeInTheDocument();
+    expect(screen.getByText("Sec 1 - Mz 2 - Gr 30")).toBeInTheDocument();
   });
 
   it("sin profesional", () => {

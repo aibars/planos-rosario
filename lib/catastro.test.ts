@@ -99,13 +99,13 @@ describe("agrupaciones por manzana", () => {
 
 describe("formatNomenclatura", () => {
   it("básica", () => {
-    expect(formatNomenclatura(nom("8", "186", "1"))).toBe("Sec 8 · Mz 186 · Gr 1");
+    expect(formatNomenclatura(nom("8", "186", "1"))).toBe("Sec 8 - Mz 186 - Gr 1");
   });
   it("con subdivisión y subparcela", () => {
-    expect(formatNomenclatura(nom("8", "186", "1", "2"))).toBe("Sec 8 · Mz 186 · Gr 1 · Sd 2");
-    expect(formatNomenclatura(nom("8", "186", "1", "2", "3"))).toBe("Sec 8 · Mz 186 · Gr 1 · Sd 2 · Sp 3");
+    expect(formatNomenclatura(nom("8", "186", "1", "2"))).toBe("Sec 8 - Mz 186 - Gr 1 - Sd 2");
+    expect(formatNomenclatura(nom("8", "186", "1", "2", "3"))).toBe("Sec 8 - Mz 186 - Gr 1 - Sd 2 - Sp 3");
   });
   it("parcial", () => {
-    expect(formatNomenclatura({ seccion: "8", manzana: "186" })).toBe("Sec 8 · Mz 186");
+    expect(formatNomenclatura({ seccion: "8", manzana: "186" })).toBe("Sec 8 - Mz 186");
   });
 });

@@ -20,7 +20,7 @@ describe("ParcelPanel", () => {
   it("muestra planos de la parcela y otros de la manzana", async () => {
     const m = manzana({ planos: [plano(4014, [nom("1", "2", "26", "1")]), plano(1, [nom("1", "2", "99")])] });
     render(<ParcelPanel parcela={nom("1", "2", "26", "1")} manzana={m} {...props} />);
-    expect(screen.getByRole("heading", { name: "Sec 1 · Mz 2 · Gr 26 · Sd 1" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sec 1 - Mz 2 - Gr 26 - Sd 1" })).toBeInTheDocument();
     expect(screen.getByText("1 plano")).toBeInTheDocument();
     expect(screen.getByText("Nº 4014")).toBeInTheDocument();
     const otros = screen.getByText("Otros planos de esta manzana (1)");
@@ -66,7 +66,7 @@ describe("ParcelPanel", () => {
   it("vista de manzana (sin gráfico) lista todos los planos de la manzana", () => {
     const m = manzana({ planos: [plano(4014, [nom("1", "2", "26", "1")]), plano(1, [nom("1", "2", "99")])] });
     render(<ParcelPanel parcela={nom("1", "2", "")} manzana={m} {...props} />);
-    expect(screen.getByRole("heading", { name: "Sec 1 · Mz 2" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Sec 1 - Mz 2" })).toBeInTheDocument();
     expect(screen.getByText("2 planos en esta manzana")).toBeInTheDocument();
     expect(screen.getByText("Nº 4014")).toBeInTheDocument();
     expect(screen.getByText("Nº 1")).toBeInTheDocument();

@@ -161,7 +161,7 @@ export default function MapView(props: MapViewProps) {
       <MapContainer center={CENTRO_ROSARIO} zoom={ZOOM_INICIAL} maxZoom={19} zoomControl={false} className="mapa-leaflet">
         <TileLayer
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Parcelas y planos: Municipalidad de Rosario · Desarrollado por <a href="https://api.whatsapp.com/send?phone=5493434667917" target="_blank" rel="noopener noreferrer">Agustín Ibars</a>'
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> - Parcelas y planos: Municipalidad de Rosario - Desarrollado por <a href="https://api.whatsapp.com/send?phone=5493434667917" target="_blank" rel="noopener noreferrer">Agustín Ibars</a>'
           maxZoom={19}
         />
         <Parcelas {...props} onZoom={setZoom} onCargando={setCargando} onProblema={setProblema} />

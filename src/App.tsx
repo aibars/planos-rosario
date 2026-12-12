@@ -99,7 +99,7 @@ export default function App() {
     <div className={`app${seleccion ? " app-con-panel" : ""}`}>
       <header className="cabecera">
         <h1 className="cabecera-nombre">
-          Planos de mensura · Rosario
+          Planos de mensura - Rosario
         </h1>
       </header>
       <section className="busqueda" aria-labelledby="busqueda-titulo">

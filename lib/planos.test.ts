@@ -49,7 +49,7 @@ describe("pathDesdeRuta", () => {
 });
 
 describe("normalizarPlanos", () => {
-  it("normaliza el fixture real (Sec 1 · Mz 10)", () => {
+  it("normaliza el fixture real (Sec 1 - Mz 10)", () => {
     const planos = normalizarPlanos(fixture);
     expect(planos).toHaveLength(fixture.length);
     for (const p of planos) {
