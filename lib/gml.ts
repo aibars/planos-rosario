@@ -1,6 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import type { ParcelaFeature, ParcelaGeometry } from "./types.js";
-import { normNum, parcelaKey } from "./catastro.js";
+import { normManzana, normNum, parcelaKey } from "./catastro.js";
 import { gkToLonLat } from "./geo.js";
 
 const parser = new XMLParser({
@@ -58,7 +58,7 @@ export function parseParcelasGml(xml: string): ParcelaFeature[] {
     if (!p) continue;
     const n = {
       seccion: normNum(p.SECCION as string),
-      manzana: normNum(p.MANZANA as string),
+      manzana: normManzana(p.MANZANA as string),
       grafico: normNum(p.GRAFICO as string),
       subdivision: normNum(p.SD as string),
       subparcela: normNum(p.SP as string),

@@ -12,6 +12,11 @@ export function normNum(v: string | number | null | undefined): string {
   return s.toUpperCase();
 }
 
+/** Como normNum, pero la manzana 0 es un código real (p. ej. Sec 7 - Mz 0), no un vacío. */
+export function normManzana(v: string | number | null | undefined): string {
+  return /^0+$/.test(String(v ?? "").trim()) ? "0" : normNum(v);
+}
+
 export function parcelaKey(n: Nomenclatura): string {
   return [n.seccion, n.manzana, n.grafico, n.subdivision, n.subparcela].join("|");
 }

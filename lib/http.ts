@@ -1,5 +1,6 @@
 import { MunicipioError } from "./municipio.js";
 import { FormatoMunicipioError } from "./planos.js";
+import { normManzana, normNum } from "./catastro.js";
 
 export const CACHE = { planos: 86400, parcelas: 604800, pdf: 2592000 } as const;
 
@@ -59,9 +60,9 @@ export function rateLimit(req: Request, limit = 60, windowMs = 60_000): Response
 }
 
 /** Lee `s` y `m` (sección y manzana) normalizados; 1–3 dígitos, no vacíos. */
-export function seccionManzana(url: URL, normNum: (v: string | null) => string): { s: string; m: string } {
+export function seccionManzana(url: URL): { s: string; m: string } {
   const s = normNum(url.searchParams.get("s"));
-  const m = normNum(url.searchParams.get("m"));
+  const m = normManzana(url.searchParams.get("m"));
   if (!/^\d{1,3}$/.test(s) || !/^\d{1,3}$/.test(m)) throw new BadRequest("Sección y manzana deben ser números de 1 a 3 dígitos");
   return { s, m };
 }

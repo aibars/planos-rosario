@@ -31,6 +31,13 @@ describe("GET /api/parcelas", () => {
     expect(u).toContain("<Literal>2</Literal>");
   });
 
+  it("por manzana: acepta la manzana 0", async () => {
+    const f = mockFetch({ body: gml, type: XML });
+    const r = await GET(req("/api/parcelas?s=7&m=0"));
+    expect(r.status).toBe(200);
+    expect(decodeURIComponent(urlDe(f))).toContain("<PropertyName>MANZANA</PropertyName><Literal>0</Literal>");
+  });
+
   it.each(["/api/parcelas?tx=1&ty=1", "/api/parcelas?tx=a&ty=1", "/api/parcelas", "/api/parcelas?s=1"])(
     "400 sin llamar al municipio: %s",
     async (path) => {

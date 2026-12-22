@@ -1,6 +1,7 @@
 import type { Nomenclatura, Plano } from "./types";
 import {
   normNum,
+  normManzana,
   parcelaKey,
   manzanaKey,
   citaParcela,
@@ -30,6 +31,18 @@ const plano = (numero: number, catastrales: Nomenclatura[]): Plano => ({
   catastrales,
   archivos: [],
   archivosNoDisponibles: 0,
+});
+
+describe("normManzana", () => {
+  it.each([
+    ["0", "0"],
+    ["000", "0"],
+    ["0186", "186"],
+    [null, ""],
+    ["", ""],
+  ])("normManzana(%j) = %j", (input, out) => {
+    expect(normManzana(input)).toBe(out);
+  });
 });
 
 describe("normNum", () => {

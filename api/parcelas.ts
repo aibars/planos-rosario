@@ -1,7 +1,6 @@
 import { wfsPorBbox, wfsPorManzana } from "../lib/municipio.js";
 import { parseParcelasGml } from "../lib/gml.js";
 import { isTileInRange, tileBboxGk } from "../lib/geo.js";
-import { normNum } from "../lib/catastro.js";
 import { BadRequest, CACHE, errorResponse, json, rateLimit, seccionManzana } from "../lib/http.js";
 
 export async function GET(req: Request): Promise<Response> {
@@ -16,7 +15,7 @@ export async function GET(req: Request): Promise<Response> {
       if (!isTileInRange(tx, ty)) throw new BadRequest("Tile fuera de Rosario");
       xml = await wfsPorBbox(tileBboxGk(tx, ty));
     } else {
-      const { s, m } = seccionManzana(url, normNum);
+      const { s, m } = seccionManzana(url);
       xml = await wfsPorManzana(s, m);
     }
     return json({ type: "FeatureCollection", features: parseParcelasGml(xml) }, CACHE.parcelas);

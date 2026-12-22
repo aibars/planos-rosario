@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { Nomenclatura } from "../../lib/types";
-import { normNum } from "../../lib/catastro";
+import { normManzana, normNum } from "../../lib/catastro";
 
 interface Props {
   onBuscar: (n: Pick<Nomenclatura, "seccion" | "manzana" | "grafico" | "subdivision">) => void;
@@ -21,7 +21,7 @@ export default function SearchBar({ onBuscar }: Props) {
     e.preventDefault();
     const n = {
       seccion: normNum(v.seccion),
-      manzana: normNum(v.manzana),
+      manzana: normManzana(v.manzana),
       grafico: normNum(v.grafico),
       subdivision: normNum(v.subdivision),
     };
