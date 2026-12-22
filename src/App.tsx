@@ -11,6 +11,7 @@ import { useManzana } from "./useManzana";
 import { readSeleccion, writeSeleccion } from "./url";
 import { resolverBusqueda, type Bounds } from "./seleccion";
 import { parcelasConPlano } from "../lib/catastro";
+import { track } from "./analytics";
 import type { ArchivoPlano, Direccion, Nomenclatura, ParcelaFeature, Plano } from "../lib/types";
 
 export default function App() {
@@ -41,6 +42,7 @@ export default function App() {
 
   const onSelect = useCallback((p: ParcelaFeature) => {
     const { key, ...n } = p.properties;
+    track("parcela_seleccionada", { origen: "mapa", seccion: n.seccion, manzana: n.manzana });
     setSeleccion(n);
     setSelKey(key);
     setAviso(null);
@@ -64,6 +66,7 @@ export default function App() {
       subdivision: q.subdivision ?? "",
       subparcela: q.subparcela ?? "",
     };
+    track("parcela_seleccionada", { origen: "nomenclatura", seccion: n.seccion, manzana: n.manzana });
     setSeleccion(n);
     setSelKey(null);
     setAviso(null);
@@ -72,6 +75,7 @@ export default function App() {
 
   // Ir a una dirección: encuadrar la cuadra (zoom ~18) para tocar la parcela ahí.
   const irADireccion = useCallback((d: Direccion) => {
+    track("direccion_elegida", {});
     setMarcador(d);
     setFocus({ bounds: [[d.lat - 0.0004, d.lon - 0.0005], [d.lat + 0.0004, d.lon + 0.0005]] });
   }, []);
@@ -116,7 +120,10 @@ export default function App() {
           <BuscadorDireccion onElegir={irADireccion} onLimpiar={limpiarDireccion} />
           <Legend />
         </div>
-        <ParcelPanel parcela={seleccion} manzana={manzana} onVerPdf={(plano, archivo) => setPdf({ plano, archivo })} onClose={cerrar} aviso={aviso} />
+        <ParcelPanel parcela={seleccion} manzana={manzana} onVerPdf={(plano, archivo) => {
+          track("plano_visto", { numero: plano.numero, anio: plano.anio });
+          setPdf({ plano, archivo });
+        }} onClose={cerrar} aviso={aviso} />
       </div>
       {pdf && <PdfViewer plano={pdf.plano} archivo={pdf.archivo} onClose={() => setPdf(null)} />}
     </div>
