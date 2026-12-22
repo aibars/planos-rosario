@@ -4,6 +4,7 @@ import { nombreDescarga } from "../../lib/planos";
 import { pdfUrl } from "../api";
 import { cargarPdf, type DocumentoPdf } from "../pdf";
 import Icono from "./Icono";
+import { track } from "../analytics";
 
 interface Props {
   plano: Plano;
@@ -84,10 +85,14 @@ export default function PdfViewer({ plano, archivo, onClose }: Props) {
                 <Icono nombre="mas" />
               </button>
             </div>
-            <a className="boton" href={url} target="_blank" rel="noopener">
+            <a className="boton" href={url} target="_blank" rel="noopener" onClick={() => track("plano_abierto_en_pestana", { numero: plano.numero, anio: plano.anio })}>
               Abrir en pestaña nueva
             </a>
-            <a className="boton boton-primario" href={pdfUrl(archivo.path, { download: true, nombre: nombreDescarga(plano, archivo) })}>
+            <a
+              className="boton boton-primario"
+              href={pdfUrl(archivo.path, { download: true, nombre: nombreDescarga(plano, archivo) })}
+              onClick={() => track("plano_descargado", { numero: plano.numero, anio: plano.anio })}
+            >
               Descargar
             </a>
             <button ref={cerrar} type="button" className="boton-icono" onClick={onClose} aria-label="Cerrar visor">

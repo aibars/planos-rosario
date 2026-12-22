@@ -59,4 +59,8 @@ Está listo para Vercel (`vercel deploy`): las funciones de `api/` corren sin ca
 `vercel.json` fija la región `gru1` (São Paulo). Antes de publicar, chequear `/api/health`
 desde Vercel: el municipio podría bloquear IPs de fuera de Argentina.
 
+Analytics: PostHog (proyecto US), sólo si está `VITE_POSTHOG_KEY` (la Project API key `phc_…`)
+en las variables de entorno de Vercel. Sin la variable, como en dev local, no se carga ni se manda
+nada. Eventos propios en `src/analytics.ts`.
+
 Diseño y plan: `docs/superpowers/`.
