@@ -76,6 +76,11 @@ describe("normalizarPlanos", () => {
     expect(p.archivos).toEqual([{ nombre: "1", path: "pl_mens/1953/2808.pdf" }]);
   });
 
+  it("conserva la manzana 0", () => {
+    const [p] = normalizarPlanos([crudo({ catastrales: [{ seccion: "7", manzana: "0", grafico: "20", division: "3", subDiv: "" }] })]);
+    expect(p.catastrales[0]).toMatchObject({ seccion: "7", manzana: "0", grafico: "20" });
+  });
+
   it("cuenta archivos con ruta inválida como no disponibles", () => {
     const [p] = normalizarPlanos([crudo({ imagenes: [{ nombre: "1", ruta: "/raro?x=1" }] })]);
     expect(p.archivos).toEqual([]);

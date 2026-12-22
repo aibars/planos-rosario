@@ -12,6 +12,10 @@ describe("readSeleccion", () => {
     expect(readSeleccion("?s= 8 &m=186")?.seccion).toBe("8");
   });
 
+  it("la manzana 0 es válida", () => {
+    expect(readSeleccion("?s=7&m=0&g=33")).toMatchObject({ seccion: "7", manzana: "0", grafico: "33" });
+  });
+
   it("null si falta sección o manzana", () => {
     expect(readSeleccion("?s=8")).toBeNull();
     expect(readSeleccion("")).toBeNull();

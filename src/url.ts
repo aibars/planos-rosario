@@ -1,5 +1,5 @@
 import type { Nomenclatura } from "../lib/types";
-import { normNum } from "../lib/catastro";
+import { normManzana, normNum } from "../lib/catastro";
 
 const PARAMS: [keyof Nomenclatura, string][] = [
   ["seccion", "s"],
@@ -11,7 +11,7 @@ const PARAMS: [keyof Nomenclatura, string][] = [
 
 export function readSeleccion(search: string): Nomenclatura | null {
   const q = new URLSearchParams(search);
-  const n = Object.fromEntries(PARAMS.map(([k, p]) => [k, normNum(q.get(p))])) as unknown as Nomenclatura;
+  const n = Object.fromEntries(PARAMS.map(([k, p]) => [k, (k === "manzana" ? normManzana : normNum)(q.get(p))])) as unknown as Nomenclatura;
   return n.seccion && n.manzana ? n : null;
 }
 

@@ -8,9 +8,9 @@ const wrap = (members: string) => `<?xml version='1.0' encoding="ISO-8859-1" ?>
 ${members}
 </wfs:FeatureCollection>`;
 
-const member = (g: string, geom: string, sd = "0") => `<gml:featureMember><ms:Parcelas>
+const member = (g: string, geom: string, sd = "0", mz = "186") => `<gml:featureMember><ms:Parcelas>
 <ms:msGeometry>${geom}</ms:msGeometry>
-<ms:SECCION>8</ms:SECCION><ms:MANZANA>186</ms:MANZANA><ms:GRAFICO>${g}</ms:GRAFICO><ms:SD>${sd}</ms:SD><ms:SP>0</ms:SP>
+<ms:SECCION>8</ms:SECCION><ms:MANZANA>${mz}</ms:MANZANA><ms:GRAFICO>${g}</ms:GRAFICO><ms:SD>${sd}</ms:SD><ms:SP>0</ms:SP>
 </ms:Parcelas></gml:featureMember>`;
 
 const ring = (pts: string) => `<gml:LinearRing><gml:coordinates>${pts}</gml:coordinates></gml:LinearRing>`;
@@ -81,6 +81,13 @@ describe("parseParcelasGml", () => {
     expect(f.geometry.type).toBe("MultiPolygon");
     expect((f.geometry.coordinates as number[][][][]).length).toBe(2);
     expect(f.properties.subdivision).toBe("3");
+  });
+
+  it("conserva la manzana 0 (Sec 7 - Mz 0 existe)", () => {
+    const xml = wrap(member("33", `<gml:Polygon><gml:outerBoundaryIs>${ring(R1)}</gml:outerBoundaryIs></gml:Polygon>`, "0", "0"));
+    const [f] = parseParcelasGml(xml);
+    expect(f.properties.manzana).toBe("0");
+    expect(f.properties.key).toBe("8|0|33||");
   });
 
   it("excluye gráfico 0 y tolera colección vacía", () => {
