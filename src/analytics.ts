@@ -20,10 +20,13 @@ export function iniciarAnalytics(key: string | undefined = import.meta.env.VITE_
   // Import dinámico: posthog-js pesa ~125 kB gzip y no tiene que demorar el mapa.
   void import("posthog-js").then(({ default: ph }) => {
     ph.init(key, {
-      api_host: "https://us.i.posthog.com",
+      // Proxy de vercel.json: con el dominio propio los bloqueadores no cortan los eventos.
+      api_host: "/ingest",
+      ui_host: "https://us.posthog.com",
       defaults: "2026-08-30",
       // La URL cambia con cada selección (replaceState): con 'history_change' cada parcela sería un pageview.
       capture_pageview: true,
+      autocapture: false,
       disable_session_recording: true,
       person_profiles: "identified_only",
     });

@@ -21,7 +21,7 @@ it("manda los eventos que llegaron mientras cargaba posthog-js", async () => {
   iniciarAnalytics("phc_test");
   track("plano_visto", { numero: 12, anio: "1953" });
   await vi.dynamicImportSettled();
-  expect(ph.init).toHaveBeenCalledWith("phc_test", expect.objectContaining({ api_host: "https://us.i.posthog.com" }));
+  expect(ph.init).toHaveBeenCalledWith("phc_test", expect.objectContaining({ api_host: "/ingest", autocapture: false }));
   expect(ph.capture).toHaveBeenCalledWith("plano_visto", { numero: 12, anio: "1953" });
 
   track("plano_descargado", { numero: 12, anio: "1953" });

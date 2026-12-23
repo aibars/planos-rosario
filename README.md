@@ -61,6 +61,7 @@ desde Vercel: el municipio podría bloquear IPs de fuera de Argentina.
 
 Analytics: PostHog (proyecto US), sólo si está `VITE_POSTHOG_KEY` (la Project API key `phc_…`)
 en las variables de entorno de Vercel. Sin la variable, como en dev local, no se carga ni se manda
-nada. Eventos propios en `src/analytics.ts`.
+nada. Eventos propios en `src/analytics.ts`, sin autocapture. Los eventos salen por `/ingest`, que
+`vercel.json` reenvía a PostHog para que los bloqueadores no los corten.
 
 Diseño y plan: `docs/superpowers/`.
